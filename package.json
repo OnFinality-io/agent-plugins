@@ -1,0 +1,17 @@
+{
+  "name": "onfinality-agent-plugins",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test",
+    "eval": "node evals/score.mjs"
+  },
+  "devDependencies": {
+    "ajv": "8.20.0",
+    "ethers": "6.17.0",
+    "viem": "2.58.13",
+    "yaml": "2.9.0"
+  }
+}

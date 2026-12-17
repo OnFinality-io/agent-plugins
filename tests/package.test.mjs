@@ -1,0 +1,80 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {execFileSync} from 'node:child_process'
+import {readFileSync,readdirSync,existsSync} from 'node:fs'
+import Ajv from 'ajv'
+import {parse} from 'yaml'
+import {readPages} from '../plugins/onfinality-web3/skills/evm-rpc/scripts/logs.mjs'
+const read=file=>readFileSync(file,'utf8')
+const json=file=>JSON.parse(read('catalog/'+file+'.json'))
+const {networks}=json('networks'), sources=json('sources'), methods=json('methods')
+const root='plugins/onfinality-web3/skills/'
+test('schema, provenance and restricted reads',()=>{
+  const valid=new Ajv().compile(json('schema'))
+  assert(valid(json('networks')),JSON.stringify(valid.errors))
+  assert.deepEqual(networks.map(n=>n.network_key),Object.keys(sources.reviewed))
+  for(const n of networks){
+    assert.equal(n.docs_url,'https://onfinality.io/en/networks/'+n.network_key)
+    assert.equal(n.public_endpoint,'https://'+n.network_key+'.api.onfinality.io/public')
+    assert.equal(n.verified_at,sources.verified_at)
+    assert.equal(n.chain_id===null,n.chain_family==='solana')
+    assert.deepEqual(n.documented_methods,sources.reviewed[n.network_key])
+    for(const m of n.documented_methods){
+      assert.equal(m.startsWith('eth_'),n.chain_family==='evm')
+      assert(Array.isArray(methods[m].params) && methods[m].result)
+      assert.match(m,/^(eth_(chainId|blockNumber|getBalance|getLogs)|get(Health|Balance|AccountInfo|Transaction))$/)
+    }
+  }
+  for(const bad of [{public_endpoint:'https://example.org'},{internal:'x'},{archive_capability:true}]){
+    assert(!valid({schema_version:1,networks:[{...networks[0],...bad}]}))
+  }
+})
+test('generated files are current',()=>execFileSync(process.execPath,['scripts/build.mjs','--check']))
+test('standalone skills and examples',()=>{
+  const names=readdirSync(root).filter(x=>!x.startsWith('.'))
+  assert.equal(names.length,4)
+  for(const name of names){
+    const path=root+name+'/', md=read(path+'SKILL.md')
+    const meta=parse(md.split('---')[1])
+    assert.equal(meta.name,name)
+    assert(meta.description.length>30)
+    for(const [,link] of md.matchAll(/\]\((?!https:)([^)]+)\)/g)) assert(existsSync(path+link))
+    const examples=[...md.matchAll(/```(bash|js)\n([\s\S]*?)```/g)]
+    assert(examples.length>=2)
+    for(const [,lang,code] of examples){
+      if(lang==='js') execFileSync(process.execPath,['--input-type=module','--check'],{input:code})
+      else execFileSync('bash',['-n'],{input:code})
+      if(code.startsWith('curl ')){
+        const n=networks.find(n=>code.includes(n.public_endpoint+' '))
+        const body=JSON.parse(code.match(/-d '([^']+)'/)[1])
+        assert(n.documented_methods.includes(body.method))
+        assert.equal(body.params.length,methods[body.method].params.length)
+      }
+      if(code.startsWith('node -e ')){
+        const result=execFileSync(process.execPath,['-e',code.trim().slice(9,-1)]).toString().trim()
+        assert.equal(result,code.includes('429')?'defer':'fix params')
+      }
+    }
+  }
+})
+test('pages include both ends and stop on failures',async()=>{
+  const pages=[]
+  const rpc=async (m,p)=>m==='eth_chainId'?'0x1':[p[0]]
+  await readPages(rpc,100n,305n,(a,b,[filter])=>pages.push([filter.fromBlock,filter.toBlock]))
+  assert.deepEqual(pages,[['0x64','0xc7'],['0xc8','0x12b'],['0x12c','0x131']])
+  for(const [a,b] of [[0n,1000n],[-1n,1n],[5n,4n]]) await assert.rejects(readPages(rpc,a,b,assert.fail),/blocks/)
+  await assert.rejects(readPages(async()=>2,1n,2n,assert.fail),/Wrong chain/)
+  await assert.rejects(readPages(async m=>m==='eth_chainId'?'0x1':null,1n,2n,assert.fail),/Invalid log/)
+  let count=0
+  await assert.rejects(readPages(rpc,1n,500n,()=>{count++;throw Error('checkpoint')}),/checkpoint/)
+  assert.equal(count,1)
+})
+test('run viem and ethers snippets against mocked transports',()=>{
+  const examples=[...read(root+'evm-rpc/SKILL.md').matchAll(/```js\n([\s\S]*?)```/g)]
+  const setup=read('tests/mock-transport.mjs')
+  const expected=['42 9007199254740993','42']
+  examples.forEach(([,code],i)=>{
+    const result=execFileSync(process.execPath,['--input-type=module'],{input:setup+'\n'+code,timeout:5000})
+    assert.equal(result.toString().trim(),expected[i])
+  })
+})

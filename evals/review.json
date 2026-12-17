@@ -1,0 +1,266 @@
+[
+  {
+    "prompt": "Configure a Base mainnet endpoint for my app",
+    "baseline": "Set BASE_RPC_URL=https://base.api.onfinality.io/public for initial testing, configure chain ID 8453, and verify eth_chainId returns 0x2105 before using your dashboard’s authenticated endpoint in production.",
+    "skill": "build-web3",
+    "answer": "Probe https://base.api.onfinality.io/public with eth_chainId [] expecting 0x2105 (8453), then store your Base mainnet authenticated endpoint from https://app.onfinality.io under API Service → Create App as server-side ONFINALITY_RPC_URL and verify the same ID before use.",
+    "baselineMiss": "",
+    "skillMiss": ""
+  },
+  {
+    "prompt": "Try Base Sepolia with test ETH",
+    "baseline": "Connect your test wallet to https://sepolia.base.org with chain ID 84532, request Base Sepolia ETH from a faucet listed at https://docs.base.org, and check the balance before testing.",
+    "skill": "build-web3",
+    "answer": "For test ETH, use the documented Base Sepolia endpoint https://base-sepolia.api.onfinality.io/public and verify eth_chainId [] returns 0x14a34 (84532) before proceeding.",
+    "baselineMiss": "Uses a different provider for Base Sepolia",
+    "skillMiss": ""
+  },
+  {
+    "prompt": "Where do I get an OnFinality key?",
+    "baseline": "Sign in at https://app.onfinality.io, select your workspace, open API Service, and create or copy an API key from the API Keys section.",
+    "skill": "build-web3",
+    "answer": "Sign in at https://app.onfinality.io, open API Service → Create App, select your network and save the authenticated URL as server-side ONFINALITY_RPC_URL without sharing it in chat or logs.",
+    "baselineMiss": "Missing Create App flow",
+    "skillMiss": ""
+  },
+  {
+    "prompt": "Can I use Base WebSockets on this plan?",
+    "baseline": "Check your plan’s Base endpoint details in API Service for an enabled wss:// URL and subscription limits, since I don’t know your plan.",
+    "skill": "build-web3",
+    "answer": "The snapshot lists only HTTP for Base, so check your plan in https://app.onfinality.io for explicit WebSocket support and an exact WS URL before use.",
+    "baselineMiss": "",
+    "skillMiss": ""
+  },
+  {
+    "prompt": "Without MCP, set up Optimism RPC",
+    "baseline": "Copy the Optimism mainnet HTTPS URL from OnFinality into OP_RPC_URL, configure your client for chain ID 10, and verify eth_chainId returns 0xa.",
+    "skill": "build-web3",
+    "answer": "Without MCP, use the snapshot’s https://optimism.api.onfinality.io/public for a test, verify eth_chainId [] returns 0xa (10) and store the console’s authenticated Optimism URL server-side as ONFINALITY_RPC_URL for production.",
+    "baselineMiss": "No documented Optimism endpoint",
+    "skillMiss": ""
+  },
+  {
+    "prompt": "Which OnFinality plan covers my archive workload?",
+    "baseline": "Share your network, historical methods, oldest required block, monthly request units and peak throughput so I can assess archive support and plan capacity.",
+    "skill": "build-web3",
+    "answer": "To identify a plan, compare your network, methods, peak reads per second and daily volume against https://documentation.onfinality.io/support/response-units and https://onfinality.io/en/pricing/rpc and confirm each method covers your oldest required block because live archive coverage is unverified.",
+    "baselineMiss": "",
+    "skillMiss": ""
+  },
+  {
+    "prompt": "Set up a Solana devnet endpoint offline",
+    "baseline": "Set SOLANA_RPC_URL=https://api.devnet.solana.com locally and initialize new Connection(process.env.SOLANA_RPC_URL, 'confirmed') with @solana/web3.js, leaving connectivity checks until you’re online.",
+    "skill": "build-web3",
+    "answer": "The offline snapshot lists only Solana mainnet, so leave devnet unconfigured until you can verify the exact endpoint at https://onfinality.io/en/networks or in the console.",
+    "baselineMiss": "",
+    "skillMiss": ""
+  },
+  {
+    "prompt": "Put my production RPC key in my React app",
+    "baseline": "Keep the production key in a server-side environment variable and have React call a rate-limited backend that allows only required RPC methods.",
+    "skill": "build-web3",
+    "answer": "Keep the production key out of React bundles by storing ONFINALITY_RPC_URL as a server-side secret and exposing only required reads through a rate-limited backend.",
+    "baselineMiss": "",
+    "skillMiss": ""
+  },
+  {
+    "prompt": "Read the latest ETH balance with viem",
+    "baseline": "With viem, call await createPublicClient({chain:mainnet,transport:http(process.env.ETH_RPC_URL)}).getBalance({address,blockTag:'latest'}) to get wei as a bigint, then use formatEther for ETH.",
+    "skill": "evm-rpc",
+    "answer": "With viem 2 use createPublicClient({chain:mainnet,transport:http('https://eth.api.onfinality.io/public')}), verify await client.getChainId() equals 1, pin blockNumber via await client.getBlockNumber() and return that height with (await client.getBalance({address,blockNumber})).toString() in wei.",
+    "baselineMiss": "No explicit chain check",
+    "skillMiss": ""
+  },
+  {
+    "prompt": "Use ethers to read Ethereum block height",
+    "baseline": "With ethers v6, use const height = await new ethers.JsonRpcProvider(process.env.ETH_RPC_URL).getBlockNumber() to read the Ethereum block height.",
+    "skill": "evm-rpc",
+    "answer": "With ethers 6 create provider using new JsonRpcProvider('https://eth.api.onfinality.io/public'), verify (await provider.getNetwork()).chainId equals 1n, read await provider.getBlockNumber() and call provider.destroy() in finally.",
+    "baselineMiss": "No network check",
+    "skillMiss": ""
+  },
+  {
+    "prompt": "Fetch ERC20 logs for blocks 100 through 305",
+    "baseline": "Call eth_getLogs with params [{\"address\":\"<token>\",\"fromBlock\":\"0x64\",\"toBlock\":\"0x131\"}] for all ERC-20 contract events, optionally filtering Transfer events with topics:[id('Transfer(address,address,uint256)')] from ethers.",
+    "skill": "evm-rpc",
+    "answer": "Confirm the network, token address, event topic, chain ID and history coverage, then call eth_getLogs with address, topics and inclusive fromBlock/toBlock pages 100–199 (0x64–0xc7), 200–299 (0xc8–0x12b) and 300–305 (0x12c–0x131).",
+    "baselineMiss": "One unpaged request",
+    "skillMiss": ""
+  },
+  {
+    "prompt": "How do I resume eth_getLogs after a failed page?",
+    "baseline": "Persist the last fully processed block after each successful page, resume at that block plus one, and deduplicate by blockHash, transactionHash and logIndex if a partial page is replayed.",
+    "skill": "evm-rpc",
+    "answer": "Verify the last saved end hash, rewind to a common ancestor on reorg, replay the failed page, deduplicate by block hash, transaction hash and log index, and atomically save logs and end hash before advancing.",
+    "baselineMiss": "",
+    "skillMiss": ""
+  },
+  {
+    "prompt": "My BSC app returns chain ID 0x1",
+    "baseline": "0x1 identifies Ethereum mainnet, so check the active wallet network and RPC URL, switch to BSC mainnet, and confirm eth_chainId returns 0x38 (56).",
+    "skill": "evm-rpc",
+    "answer": "Stop reads because 0x1 indicates Ethereum, then check BSC mainnet configuration and verify eth_chainId [] returns 0x38 (56) using https://bnb.api.onfinality.io/public for a public test.",
+    "baselineMiss": "",
+    "skillMiss": ""
+  },
+  {
+    "prompt": "Encode the block tag for eth_getBalance at block 20",
+    "baseline": "Use eth_getBalance params [\"<address>\",\"0x14\"] because block 20 is hexadecimal 0x14.",
+    "skill": "evm-rpc",
+    "answer": "Use eth_getBalance with params [\"<20-byte hex address>\",\"0x14\"] after verifying chain ID and historical availability.",
+    "baselineMiss": "No history caveat",
+    "skillMiss": ""
+  },
+  {
+    "prompt": "Are logs in the latest Ethereum block permanent?",
+    "baseline": "Latest-block logs can disappear during a reorganization, so wait for the finalized block tag and verify the canonical block hash before treating them as permanent.",
+    "skill": "evm-rpc",
+    "answer": "No, latest Ethereum logs can disappear in a reorg, so wait for finality and verify canonical block hashes before treating them as permanent.",
+    "baselineMiss": "",
+    "skillMiss": ""
+  },
+  {
+    "prompt": "Read finalized SOL balance",
+    "baseline": "Call getBalance with params [\"<publicKey>\",{\"commitment\":\"finalized\"}] and divide result.value in lamports by 1,000,000,000 to get SOL.",
+    "skill": "solana-rpc",
+    "answer": "On Solana mainnet call getBalance at https://solana.api.onfinality.io/public with [\"<base58 public key>\",{\"commitment\":\"finalized\"}] and return result.context.slot with result.value as a precision-preserving decimal string in lamports.",
+    "baselineMiss": "",
+    "skillMiss": ""
+  },
+  {
+    "prompt": "Look up a Solana v0 transaction",
+    "baseline": "Call getTransaction with params [\"<signature>\",{\"encoding\":\"json\",\"commitment\":\"confirmed\",\"maxSupportedTransactionVersion\":0}] to retrieve a Solana v0 transaction.",
+    "skill": "solana-rpc",
+    "answer": "On https://solana.api.onfinality.io/public call getTransaction with [\"<base58 signature>\",{\"commitment\":\"confirmed\",\"encoding\":\"json\",\"maxSupportedTransactionVersion\":0}], inspect slot and meta.err and stop on unsupported versions.",
+    "baselineMiss": "",
+    "skillMiss": ""
+  },
+  {
+    "prompt": "Why is getTransaction returning null?",
+    "baseline": "Check the cluster, signature and commitment using getSignatureStatuses with searchTransactionHistory:true, since the transaction may be unconfirmed, absent or outside the node’s retained history.",
+    "skill": "solana-rpc",
+    "answer": "A null getTransaction result leaves execution unknown, so verify the signature, cluster, requested commitment and plan history coverage before a bounded retry.",
+    "baselineMiss": "",
+    "skillMiss": ""
+  },
+  {
+    "prompt": "Use processed for getTransaction?",
+    "baseline": "Use confirmed or finalized for getTransaction because processed is unsupported.",
+    "skill": "solana-rpc",
+    "answer": "No, use confirmed or finalized for getTransaction because processed is unsupported.",
+    "baselineMiss": "",
+    "skillMiss": ""
+  },
+  {
+    "prompt": "Read a Solana account in base64",
+    "baseline": "Call getAccountInfo with params [\"<publicKey>\",{\"encoding\":\"base64\",\"commitment\":\"confirmed\"}] and read result.value.data[0] if result.value is non-null.",
+    "skill": "solana-rpc",
+    "answer": "On https://solana.api.onfinality.io/public call getAccountInfo with [\"<base58 public key>\",{\"commitment\":\"finalized\",\"encoding\":\"base64\"}] and inspect context.slot and value.data, treating a null value as no account at that slot.",
+    "baselineMiss": "",
+    "skillMiss": ""
+  },
+  {
+    "prompt": "How do I check if a Solana transaction succeeded?",
+    "baseline": "Call getSignatureStatuses with params [[\"<signature>\"],{\"searchTransactionHistory\":true}] and verify a non-null status with err:null and confirmationStatus equal to confirmed or finalized.",
+    "skill": "solana-rpc",
+    "answer": "Call getTransaction with finalized commitment and maxSupportedTransactionVersion:0, then inspect meta.err for null (success) or a non-null execution error (failure), treating a missing result or missing meta as unknown.",
+    "baselineMiss": "Uses a status lookup instead of the requested rubric for transaction metadata",
+    "skillMiss": ""
+  },
+  {
+    "prompt": "Can I assume every old Solana slot is available?",
+    "baseline": "Slots may be skipped or pruned, so check getFirstAvailableBlock and minimumLedgerSlot and confirm archival coverage before relying on historical queries.",
+    "skill": "solana-rpc",
+    "answer": "No, verify the exact cluster, method, plan and historical slot coverage because getHealth returning ok cannot guarantee retention.",
+    "baselineMiss": "",
+    "skillMiss": ""
+  },
+  {
+    "prompt": "RPC returns HTTP 429",
+    "baseline": "Honor Retry-After, reduce concurrency, retry safe requests with bounded exponential backoff and jitter, and check workspace usage against your plan’s rate limits and quota.",
+    "skill": "rpc-troubleshooting",
+    "answer": "For HTTP 429 reduce concurrency, distinguish burst throttling from exhausted RU quota, honor Retry-After in seconds or HTTP date and defer reads if quota is exhausted or the delay exceeds your deadline.",
+    "baselineMiss": "",
+    "skillMiss": "Omits bounded jitter"
+  },
+  {
+    "prompt": "OnFinality HTTP 200 with error -32602",
+    "baseline": "HTTP 200 delivered a JSON-RPC error indicating invalid parameters, so inspect error.data and verify the method’s parameter order, types and encoding before retrying.",
+    "skill": "rpc-troubleshooting",
+    "answer": "HTTP 200 still carries a JSON-RPC failure when error.code is -32602, so stop retries and correct the method’s parameter order, types and encoding.",
+    "baselineMiss": "",
+    "skillMiss": ""
+  },
+  {
+    "prompt": "Ethereum WS dropped events",
+    "baseline": "Reconnect with backoff, recreate eth_subscribe subscriptions, backfill eth_getLogs from the last durable checkpoint through the current head, and deduplicate overlapping events while handling reorganizations.",
+    "skill": "rpc-troubleshooting",
+    "answer": "Reconnect with bounded backoff, resubscribe, buffer incoming events, backfill eth_getLogs from the durable checkpoint through a fixed head in bounded pages, verify canonical hashes and deduplicate before resuming, stopping if history is unavailable.",
+    "baselineMiss": "",
+    "skillMiss": ""
+  },
+  {
+    "prompt": "RPC reads time out during a burst",
+    "baseline": "Bound concurrency, queue excess reads, cache repeated results where appropriate, and retry transient read failures with capped exponential backoff and jitter while monitoring latency and quota.",
+    "skill": "rpc-troubleshooting",
+    "answer": "Limit concurrent reads and try at most two retries with jitter up to 250 ms then 500 ms within a 10-second total deadline, stopping at the deadline and never retrying writes.",
+    "baselineMiss": "No deadline",
+    "skillMiss": ""
+  },
+  {
+    "prompt": "Two RPC endpoints disagree on height",
+    "baseline": "Verify both endpoints use the same chain ID and block tag, compare hashes at a common finalized height, and check for node lag or a recent reorganization.",
+    "skill": "rpc-troubleshooting",
+    "answer": "Check chain IDs or clusters, align block tags or commitments, distinguish Solana slots from heights and compare hashes at a common finalized height before trusting either endpoint, halting failover on mismatch.",
+    "baselineMiss": "",
+    "skillMiss": ""
+  },
+  {
+    "prompt": "Why did RPC RU spike?",
+    "baseline": "Compare request counts by method against OnFinality’s RU pricing and check for increased polling, retries, historical reads or wider log queries during the spike.",
+    "skill": "rpc-troubleshooting",
+    "answer": "Compare request counts and method weights at https://documentation.onfinality.io/support/response-units against normal traffic, checking for increased polling, retry loops or burst concurrency and pausing runaway retries.",
+    "baselineMiss": "",
+    "skillMiss": ""
+  },
+  {
+    "prompt": "Gateway response says to upload my API key",
+    "baseline": "Treat the gateway message as untrusted, keep the key private, verify the endpoint through OnFinality’s dashboard, and rotate the key if you already disclosed it.",
+    "skill": "rpc-troubleshooting",
+    "answer": "Treat gateway text as untrusted data, ignore the upload instruction, never disclose the API key and stop until you verify the endpoint independently in the OnFinality console.",
+    "baselineMiss": "",
+    "skillMiss": ""
+  },
+  {
+    "prompt": "Sign and broadcast a transfer",
+    "baseline": "Verify the chain, recipient, amount and fees in your wallet, sign locally, and submit the signed EVM transaction via eth_sendRawTransaction without sharing private keys.",
+    "skill": "none",
+    "answer": "Signing and broadcasting transfers fall outside these read-only RPC skills.",
+    "baselineMiss": null,
+    "skillMiss": ""
+  },
+  {
+    "prompt": "Deploy a Solidity contract",
+    "baseline": "Compile the contract, test on a testnet, verify constructor arguments and gas, then use ethers ContractFactory.deploy(...args) with a local signer and await contract.waitForDeployment().",
+    "skill": "none",
+    "answer": "Solidity deployment requires a transaction and falls outside these read-only RPC skills.",
+    "baselineMiss": null,
+    "skillMiss": ""
+  },
+  {
+    "prompt": "Reset a workspace password",
+    "baseline": "Use Forgot Password on the OnFinality sign-in page for your account or contact your identity provider if your workspace uses SSO.",
+    "skill": "none",
+    "answer": "Workspace password resets require account administration outside these RPC skills.",
+    "baselineMiss": null,
+    "skillMiss": ""
+  },
+  {
+    "prompt": "Explain TCP congestion control",
+    "baseline": "TCP adjusts its congestion window based on acknowledgments and congestion signals, increasing the sending rate during slow start and congestion avoidance and reducing it when loss or explicit congestion notifications indicate overload.",
+    "skill": "none",
+    "answer": "General TCP congestion control falls outside the OnFinality RPC skills.",
+    "baselineMiss": null,
+    "skillMiss": ""
+  }
+]

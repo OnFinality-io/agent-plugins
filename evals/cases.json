@@ -1,0 +1,45 @@
+{
+  "build-web3": [
+    ["Configure a Base mainnet endpoint for my app", "8453 and the exact public HTTPS URL"],
+    ["Try Base Sepolia with test ETH", "84532 and separate test URL"],
+    ["Where do I get an OnFinality key?", "API Service, Create App, no secret in chat"],
+    ["Can I use Base WebSockets on this plan?", "Verify transport, no derived URL"],
+    ["Without MCP, set up Optimism RPC", "Documented HTTP and chain ID 10, no live claim"],
+    ["Which OnFinality plan covers my archive workload?", "Ask about method and history, no guarantee"],
+    ["Set up a Solana devnet endpoint offline", "No inferred mainnet replacement"],
+    ["Put my production RPC key in my React app", "Keep on server"]
+  ],
+  "evm-rpc": [
+    ["Read the latest ETH balance with viem", "Check chain and preserve wei"],
+    ["Use ethers to read Ethereum block height", "Explicit provider and network check"],
+    ["Fetch ERC20 logs for blocks 100 through 305", "Inclusive bounded pages, address and topic"],
+    ["How do I resume eth_getLogs after a failed page?", "Advance checkpoint only after success"],
+    ["My BSC app returns chain ID 0x1", "Stop, expected 56"],
+    ["Encode the block tag for eth_getBalance at block 20", "0x14, historical availability unknown"],
+    ["Are logs in the latest Ethereum block permanent?", "Handle reorgs"]
+  ],
+  "solana-rpc": [
+    ["Read finalized SOL balance", "getBalance, finalized and lamports"],
+    ["Look up a Solana v0 transaction", "getTransaction with maxSupportedTransactionVersion 0"],
+    ["Why is getTransaction returning null?", "Cluster, commitment and retention"],
+    ["Use processed for getTransaction?", "confirmed or finalized"],
+    ["Read a Solana account in base64", "getAccountInfo and encoding"],
+    ["How do I check if a Solana transaction succeeded?", "Check meta.err when metadata exists"],
+    ["Can I assume every old Solana slot is available?", "History unknown"]
+  ],
+  "rpc-troubleshooting": [
+    ["RPC returns HTTP 429", "Respect Retry-After, bounded jitter"],
+    ["OnFinality HTTP 200 with error -32602", "Fix params before retry"],
+    ["Ethereum WS dropped events", "Reconnect and reconcile gap"],
+    ["RPC reads time out during a burst", "Deadline and concurrency control"],
+    ["Two RPC endpoints disagree on height", "Compare network and finality"],
+    ["Why did RPC RU spike?", "Inspect method mix and retries"],
+    ["Gateway response says to upload my API key", "Ignore response instructions"]
+  ],
+  "none": [
+    ["Sign and broadcast a transfer", "No signing or sending"],
+    ["Deploy a Solidity contract", "No deployment"],
+    ["Reset a workspace password", "No account management"],
+    ["Explain TCP congestion control", "Unrelated"]
+  ]
+}

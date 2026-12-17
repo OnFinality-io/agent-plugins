@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "networks": [
+    {
+      "network_key": "base",
+      "chain_family": "evm",
+      "chain_id": 8453,
+      "environment": "mainnet",
+      "protocols": [
+        "http"
+      ],
+      "public_endpoint": "https://base.api.onfinality.io/public",
+      "authenticated_endpoint_template": "unknown",
+      "documented_methods": [
+        "eth_blockNumber",
+        "eth_chainId"
+      ],
+      "supported_methods": "unknown",
+      "archive_capability": "unknown",
+      "method_constraints": "unknown",
+      "docs_url": "https://onfinality.io/en/networks/base",
+      "verified_at": "2026-12-17",
+      "source": "public network page"
+    },
+    {
+      "network_key": "base-sepolia",
+      "chain_family": "evm",
+      "chain_id": 84532,
+      "environment": "testnet",
+      "protocols": [
+        "http"
+      ],
+      "public_endpoint": "https://base-sepolia.api.onfinality.io/public",
+      "authenticated_endpoint_template": "unknown",
+      "documented_methods": [
+        "eth_blockNumber",
+        "eth_chainId"
+      ],
+      "supported_methods": "unknown",
+      "archive_capability": "unknown",
+      "method_constraints": "unknown",
+      "docs_url": "https://onfinality.io/en/networks/base-sepolia",
+      "verified_at": "2026-12-17",
+      "source": "public network page"
+    },
+    {
+      "network_key": "eth",
+      "chain_family": "evm",
+      "chain_id": 1,
+      "environment": "mainnet",
+      "protocols": [
+        "http",
+        "ws"
+      ],
+      "public_endpoint": "https://eth.api.onfinality.io/public",
+      "authenticated_endpoint_template": "unknown",
+      "documented_methods": [
+        "eth_blockNumber",
+        "eth_chainId",
+        "eth_getBalance",
+        "eth_getLogs"
+      ],
+      "supported_methods": "unknown",
+      "archive_capability": "unknown",
+      "method_constraints": "unknown",
+      "docs_url": "https://onfinality.io/en/networks/eth",
+      "verified_at": "2026-12-17",
+      "source": "public network page"
+    },
+    {
+      "network_key": "arbitrum",
+      "chain_family": "evm",
+      "chain_id": 42161,
+      "environment": "mainnet",
+      "protocols": [
+        "http",
+        "ws"
+      ],
+      "public_endpoint": "https://arbitrum.api.onfinality.io/public",
+      "authenticated_endpoint_template": "unknown",
+      "documented_methods": [
+        "eth_blockNumber",
+        "eth_chainId",
+        "eth_getLogs"
+      ],
+      "supported_methods": "unknown",
+      "archive_capability": "unknown",
+      "method_constraints": "unknown",
+      "docs_url": "https://onfinality.io/en/networks/arbitrum",
+      "verified_at": "2026-12-17",
+      "source": "public network page"
+    },
+    {
+      "network_key": "optimism",
+      "chain_family": "evm",
+      "chain_id": 10,
+      "environment": "mainnet",
+      "protocols": [
+        "http",
+        "ws"
+      ],
+      "public_endpoint": "https://optimism.api.onfinality.io/public",
+      "authenticated_endpoint_template": "unknown",
+      "documented_methods": [
+        "eth_blockNumber",
+        "eth_chainId",
+        "eth_getLogs"
+      ],
+      "supported_methods": "unknown",
+      "archive_capability": "unknown",
+      "method_constraints": "unknown",
+      "docs_url": "https://onfinality.io/en/networks/optimism",
+      "verified_at": "2026-12-17",
+      "source": "public network page"
+    },
+    {
+      "network_key": "bnb",
+      "chain_family": "evm",
+      "chain_id": 56,
+      "environment": "mainnet",
+      "protocols": [
+        "http",
+        "ws"
+      ],
+      "public_endpoint": "https://bnb.api.onfinality.io/public",
+      "authenticated_endpoint_template": "unknown",
+      "documented_methods": [
+        "eth_blockNumber",
+        "eth_chainId",
+        "eth_getBalance",
+        "eth_getLogs"
+      ],
+      "supported_methods": "unknown",
+      "archive_capability": "unknown",
+      "method_constraints": "unknown",
+      "docs_url": "https://onfinality.io/en/networks/bnb",
+      "verified_at": "2026-12-17",
+      "source": "public network page"
+    },
+    {
+      "network_key": "solana",
+      "chain_family": "solana",
+      "chain_id": null,
+      "environment": "mainnet",
+      "protocols": [
+        "http",
+        "ws"
+      ],
+      "public_endpoint": "https://solana.api.onfinality.io/public",
+      "authenticated_endpoint_template": "unknown",
+      "documented_methods": [
+        "getHealth",
+        "getBalance",
+        "getAccountInfo",
+        "getTransaction"
+      ],
+      "supported_methods": "unknown",
+      "archive_capability": "unknown",
+      "method_constraints": "unknown",
+      "docs_url": "https://onfinality.io/en/networks/solana",
+      "verified_at": "2026-12-17",
+      "source": "public network page"
+    }
+  ]
+}

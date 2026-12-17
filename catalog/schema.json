@@ -1,0 +1,29 @@
+{
+  "$schema":"http://json-schema.org/draft-07/schema#",
+  "type":"object",
+  "additionalProperties":false,
+  "required":["schema_version","networks"],
+  "properties":{
+    "schema_version":{"const":1},
+    "networks":{"type":"array","minItems":1,"items":{
+      "type":"object","additionalProperties":false,
+      "required":["network_key","chain_family","chain_id","environment","protocols","public_endpoint","authenticated_endpoint_template","documented_methods","supported_methods","archive_capability","method_constraints","docs_url","verified_at","source"],
+      "properties":{
+        "network_key":{"type":"string","pattern":"^[a-z0-9-]+$"},
+        "chain_family":{"enum":["evm","solana"]},
+        "chain_id":{"type":["integer","null"],"minimum":1},
+        "environment":{"enum":["mainnet","testnet"]},
+        "protocols":{"type":"array","uniqueItems":true,"contains":{"const":"http"},"items":{"enum":["http","ws"]}},
+        "public_endpoint":{"type":"string","pattern":"^https://[a-z0-9-]+\\.api\\.onfinality\\.io/public$"},
+        "authenticated_endpoint_template":{"const":"unknown"},
+        "documented_methods":{"type":"array","minItems":1,"uniqueItems":true,"items":{"type":"string"}},
+        "supported_methods":{"const":"unknown"},
+        "archive_capability":{"const":"unknown"},
+        "method_constraints":{"const":"unknown"},
+        "docs_url":{"type":"string","pattern":"^https://onfinality\\.io/en/networks/[a-z0-9-]+$"},
+        "verified_at":{"type":"string","pattern":"^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+        "source":{"const":"public network page"}
+      }
+    }}
+  }
+}

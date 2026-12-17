@@ -1,0 +1,8 @@
+{
+  "name": "onfinality-web3",
+  "author": {
+    "name": "OnFinality"
+  },
+  "version": "0.1.0",
+  "description": "Configure OnFinality RPC, read EVM and Solana data and troubleshoot requests."
+}
