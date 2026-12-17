@@ -138,6 +138,140 @@
       "source": "public network page"
     },
     {
+      "network_key": "polygon",
+      "chain_family": "evm",
+      "chain_id": 137,
+      "environment": "mainnet",
+      "protocols": [
+        "http",
+        "ws"
+      ],
+      "public_endpoint": "https://polygon.api.onfinality.io/public",
+      "authenticated_endpoint_template": "unknown",
+      "documented_methods": [
+        "eth_blockNumber",
+        "eth_chainId",
+        "eth_getLogs"
+      ],
+      "supported_methods": "unknown",
+      "archive_capability": "unknown",
+      "method_constraints": "unknown",
+      "docs_url": "https://onfinality.io/en/networks/polygon",
+      "verified_at": "2026-12-17",
+      "source": "public network page"
+    },
+    {
+      "network_key": "polygon-amoy",
+      "chain_family": "evm",
+      "chain_id": 80002,
+      "environment": "testnet",
+      "protocols": [
+        "http",
+        "ws"
+      ],
+      "public_endpoint": "https://polygon-amoy.api.onfinality.io/public",
+      "authenticated_endpoint_template": "unknown",
+      "documented_methods": [
+        "eth_blockNumber"
+      ],
+      "supported_methods": "unknown",
+      "archive_capability": "unknown",
+      "method_constraints": "unknown",
+      "docs_url": "https://onfinality.io/en/networks/polygon-amoy",
+      "verified_at": "2026-12-17",
+      "source": "public network page"
+    },
+    {
+      "network_key": "monad-mainnet",
+      "chain_family": "evm",
+      "chain_id": 143,
+      "environment": "mainnet",
+      "protocols": [
+        "http",
+        "ws"
+      ],
+      "public_endpoint": "https://monad-mainnet.api.onfinality.io/public",
+      "authenticated_endpoint_template": "unknown",
+      "documented_methods": [
+        "eth_blockNumber",
+        "eth_chainId",
+        "eth_getBalance",
+        "eth_getLogs"
+      ],
+      "supported_methods": "unknown",
+      "archive_capability": "unknown",
+      "method_constraints": "unknown",
+      "docs_url": "https://onfinality.io/en/networks/monad-mainnet",
+      "verified_at": "2026-12-17",
+      "source": "public network page"
+    },
+    {
+      "network_key": "monad-testnet",
+      "chain_family": "evm",
+      "chain_id": 10143,
+      "environment": "testnet",
+      "protocols": [
+        "http",
+        "ws"
+      ],
+      "public_endpoint": "https://monad-testnet.api.onfinality.io/public",
+      "authenticated_endpoint_template": "unknown",
+      "documented_methods": [
+        "eth_blockNumber"
+      ],
+      "supported_methods": "unknown",
+      "archive_capability": "unknown",
+      "method_constraints": "unknown",
+      "docs_url": "https://onfinality.io/en/networks/monad-testnet",
+      "verified_at": "2026-12-17",
+      "source": "public network page"
+    },
+    {
+      "network_key": "klaytn",
+      "chain_family": "evm",
+      "chain_id": 8217,
+      "environment": "mainnet",
+      "protocols": [
+        "http",
+        "ws"
+      ],
+      "public_endpoint": "https://klaytn.api.onfinality.io/public",
+      "authenticated_endpoint_template": "unknown",
+      "documented_methods": [
+        "eth_blockNumber",
+        "eth_chainId"
+      ],
+      "supported_methods": "unknown",
+      "archive_capability": "unknown",
+      "method_constraints": "unknown",
+      "docs_url": "https://onfinality.io/en/networks/klaytn",
+      "verified_at": "2026-12-17",
+      "source": "public network page"
+    },
+    {
+      "network_key": "bittensor-finney",
+      "chain_family": "substrate",
+      "chain_id": null,
+      "environment": "mainnet",
+      "protocols": [
+        "http",
+        "ws"
+      ],
+      "public_ws": "wss://bittensor-finney.api.onfinality.io/public-ws",
+      "public_endpoint": "https://bittensor-finney.api.onfinality.io/public",
+      "authenticated_endpoint_template": "unknown",
+      "documented_methods": [
+        "chain_getFinalizedHead",
+        "chain_getBlock"
+      ],
+      "supported_methods": "unknown",
+      "archive_capability": "unknown",
+      "method_constraints": "unknown",
+      "docs_url": "https://onfinality.io/en/networks/bittensor-finney",
+      "verified_at": "2026-12-17",
+      "source": "public network page"
+    },
+    {
       "network_key": "solana",
       "chain_family": "solana",
       "chain_id": null,

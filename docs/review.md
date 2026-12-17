@@ -1,4 +1,10 @@
-# v0.1.0 review • 2026-12-17
+# v0.2.0 local checks • 2026-12-17
+
+The catalog now covers 13 networks. The reviewed public pages supply missing transports for Polygon Amoy, both Monad networks and Kaia. The [Monad Testnet page](https://onfinality.io/en/networks/monad-testnet) and viem agree on testnet 10143 despite the source mainnet flag. [Kaia](https://onfinality.io/en/networks/klaytn) uses the klaytn hostname. [Finney](https://onfinality.io/en/networks/bittensor-finney) uses native Substrate RPC.
+
+Offline tests check the five EVM mappings against viem, the Kaia example, Finney finality and error handling, and Python calls against an SDK stub. Live RPC and installed SDK compatibility remain unverified. The recorded model evaluation below predates these additions.
+
+## v0.1.0 review • 2026-12-17
 
 ## Source decisions
 
@@ -8,6 +14,7 @@ RPC Assistant articles provide task and troubleshooting context. They cannot pro
 
 ## Evidence
 
+- GitHub installation verified at [003d245](https://github.com/OnFinality-io/agent-plugins/commit/003d245). Codex and Claude Code installed the plugin in temporary profiles. Skills CLI discovered all four skills and installed build-web3 for both clients.
 - Local Codex and Claude Code CLI marketplace add, plugin install and removal in temporary profiles. Skills CLI 1.5.23 copied all four standalone skills into both project layouts. No interactive client trigger, upgrade or public directory test.
 - Four skill-creator validations. npm test checks schema, source alignment, generated files, snippets, RPC payloads, page boundaries and error stops. viem and ethers run on mocked transports including a balance above the safe integer limit. Curl examples get syntax and request checks only.
 - [Cases](../evals/cases.json) contain prompts and grading requirements. Two independent agents answered the same ordered prompts offline in one batch each, with a 45-word limit. The control received only the prompts and OnFinality context. The guided run also read the package and selected a skill or none. The reviewer applied the listed criteria to both. [Recorded answers and misses](../evals/review.json) are summarized by npm run eval. An empty miss means pass and null means unscored. No fresh model calls occur in that command.
@@ -15,7 +22,7 @@ RPC Assistant articles provide task and troubleshooting context. They cannot pro
 
 ## Release decisions
 
-Confirm owner, organization, repository, license, icon and support contact. Reconfirm network evidence with product and gateway owners. Rehearse upgrades, trigger checks and removal. Review the [listing draft](distribution.md) before submitting anything.
+The package uses the [MIT License](../LICENSE). Confirm maintainer and support contact. Reconfirm network evidence with product and gateway owners. Rehearse upgrades, trigger checks and removal. Review the [listing draft](distribution.md) before submitting anything.
 
 ## Separate MCP milestone
 

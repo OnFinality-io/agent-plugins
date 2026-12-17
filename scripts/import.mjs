@@ -6,14 +6,17 @@ const networks = Object.entries(sources.reviewed).map(([key, methods]) => {
   assert(/^[a-z0-9-]+$/.test(key))
   const n = JSON.parse(readFileSync(process.argv[2]+'/'+key+'.json'))
   assert(n.key===key && n.isPublic===true && n.services.includes('api'))
-  assert(typeof n.isMainNet==='boolean' && ['ethereum','solana'].includes(n.protocolKey))
-  const protocols = n.supportTransport.split(',')
+  assert(typeof n.isMainNet==='boolean' && ['ethereum','solana','substrate'].includes(n.protocolKey))
+  const page = sources.page_overrides[key] ?? {}
+  const protocols = n.supportTransport?.split(',') ?? page.protocols
+  assert(protocols, 'Review published transports for '+key)
   assert(protocols.includes('http') && protocols.every(p=>['http','ws'].includes(p)))
-  const family = n.protocolKey==='ethereum'?'evm':'solana'
+  const family = n.protocolKey==='ethereum'?'evm':n.protocolKey
   if (family==='evm') assert(Number.isSafeInteger(n.chainInfo.chainId))
   return {
     network_key:key, chain_family:family, chain_id:family==='evm'?n.chainInfo.chainId:null,
-    environment:n.isMainNet?'mainnet':'testnet', protocols,
+    environment:page.environment ?? (n.isMainNet?'mainnet':'testnet'), protocols,
+    ...(page.public_ws ? {public_ws:page.public_ws} : {}),
     public_endpoint:'https://'+key+'.api.onfinality.io/public',
     authenticated_endpoint_template:'unknown', documented_methods:methods,
     supported_methods:'unknown', archive_capability:'unknown', method_constraints:'unknown',

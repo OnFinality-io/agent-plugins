@@ -1,12 +1,14 @@
 ---
 name: evm-rpc
-description: Read EVM chain IDs, blocks, native balances and bounded event logs using OnFinality Ethereum, BSC, Base, Arbitrum or Optimism RPC with viem, ethers or JSON-RPC.
+description: Read EVM chain IDs, blocks, native balances and bounded event logs using OnFinality Ethereum, BSC, Base, Arbitrum, Optimism, Polygon, Monad or Kaia (Klaytn) RPC with viem, ethers or JSON-RPC.
 ---
 # EVM reads
 
 Take the network, address or event filter and block tag or range. Return network, observed block context, raw wei or logs and any history limits. Exclude signing, contract deployment and broadcasts.
 
 Match [documented methods](references/catalog.md) and check eth_chainId before reading. Stop on mismatch. Encode a block number as a minimal hex quantity (20 → 0x14). A historical read needs separate retention confirmation. Latest blocks may reorganize. Pin a block for repeatability and compare canonical hashes when resuming.
+
+For Polygon PoS or Amoy, Monad mainnet or testnet, and Kaia (klaytn), use the [chain mapping and viem example](references/networks.md). Return the native token symbol for the selected chain.
 
 ## Ethereum examples
 

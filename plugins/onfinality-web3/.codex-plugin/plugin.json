@@ -1,9 +1,20 @@
 {
   "name": "onfinality-web3",
   "author": {
-    "name": "OnFinality"
+    "name": "OnFinality",
+    "url": "https://onfinality.io/en"
   },
-  "version": "0.1.0",
-  "description": "Configure OnFinality RPC, read EVM and Solana data and troubleshoot requests.",
-  "skills": "./skills/"
+  "version": "0.2.0",
+  "homepage": "https://onfinality.io/en",
+  "repository": "https://github.com/OnFinality-io/agent-plugins",
+  "license": "MIT",
+  "description": "Configure OnFinality RPC, read EVM, Solana and Bittensor data and troubleshoot requests.",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "OnFinality Web3",
+    "developerName": "OnFinality",
+    "shortDescription": "Configure OnFinality RPC, read EVM, Solana and Bittensor data and troubleshoot requests.",
+    "websiteURL": "https://onfinality.io/en",
+    "logo": "./assets/icon.png"
+  }
 }

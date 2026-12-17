@@ -3,6 +3,8 @@
   "eth_blockNumber": {"params":[],"result":"hex latest block number"},
   "eth_getBalance": {"params":["20-byte hex address","block tag or hex quantity"],"result":"hex wei quantity"},
   "eth_getLogs": {"params":[{"address":"20-byte hex address","topics":["32-byte event topic"],"fromBlock":"hex quantity","toBlock":"hex quantity"}],"result":"array of logs, inclusive range"},
+  "chain_getFinalizedHead": {"params":[],"result":"32-byte finalized block hash"},
+  "chain_getBlock": {"params":[],"result":"nullable signed block at best head. Pass one 32-byte hash to select a specific block."},
   "getHealth": {"params":[],"result":"ok or RPC error"},
   "getBalance": {"params":["base58 public key",{"commitment":"finalized"}],"result":"context.slot and value in lamports"},
   "getAccountInfo": {"params":["base58 public key",{"commitment":"finalized","encoding":"base64"}],"result":"context.slot and nullable account value"},

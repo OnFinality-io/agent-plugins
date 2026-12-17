@@ -6,6 +6,14 @@
   "pricing": "https://onfinality.io/en/pricing/rpc",
   "evm": "https://ethereum.org/en/developers/docs/apis/json-rpc/",
   "solana": "https://solana.com/docs/rpc/http",
+  "substrate": "https://polkadot.js.org/docs/substrate/rpc/#chain",
+  "page_overrides": {
+    "klaytn": {"protocols":["http","ws"],"label":"Kaia"},
+    "polygon-amoy": {"protocols":["http","ws"]},
+    "monad-mainnet": {"protocols":["http","ws"]},
+    "monad-testnet": {"protocols":["http","ws"],"environment":"testnet"},
+    "bittensor-finney": {"public_ws":"wss://bittensor-finney.api.onfinality.io/public-ws"}
+  },
   "reviewed": {
     "base": ["eth_blockNumber","eth_chainId"],
     "base-sepolia": ["eth_blockNumber","eth_chainId"],
@@ -13,6 +21,12 @@
     "arbitrum": ["eth_blockNumber","eth_chainId","eth_getLogs"],
     "optimism": ["eth_blockNumber","eth_chainId","eth_getLogs"],
     "bnb": ["eth_blockNumber","eth_chainId","eth_getBalance","eth_getLogs"],
+    "polygon": ["eth_blockNumber","eth_chainId","eth_getLogs"],
+    "polygon-amoy": ["eth_blockNumber"],
+    "monad-mainnet": ["eth_blockNumber","eth_chainId","eth_getBalance","eth_getLogs"],
+    "monad-testnet": ["eth_blockNumber"],
+    "klaytn": ["eth_blockNumber","eth_chainId"],
+    "bittensor-finney": ["chain_getFinalizedHead","chain_getBlock"],
     "solana": ["getHealth","getBalance","getAccountInfo","getTransaction"]
   }
 }

@@ -1,6 +1,6 @@
 {
   "name": "onfinality",
-  "description": "Configure OnFinality RPC, read EVM and Solana data and troubleshoot requests.",
+  "description": "Configure OnFinality RPC, read EVM, Solana and Bittensor data and troubleshoot requests.",
   "owner": {
     "name": "OnFinality"
   },

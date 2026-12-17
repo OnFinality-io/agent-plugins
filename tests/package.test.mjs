@@ -17,12 +17,12 @@ test('schema, provenance and restricted reads',()=>{
     assert.equal(n.docs_url,'https://onfinality.io/en/networks/'+n.network_key)
     assert.equal(n.public_endpoint,'https://'+n.network_key+'.api.onfinality.io/public')
     assert.equal(n.verified_at,sources.verified_at)
-    assert.equal(n.chain_id===null,n.chain_family==='solana')
+    assert.equal(n.chain_id===null,n.chain_family!=='evm')
     assert.deepEqual(n.documented_methods,sources.reviewed[n.network_key])
     for(const m of n.documented_methods){
-      assert.equal(m.startsWith('eth_'),n.chain_family==='evm')
+      assert.equal(m.startsWith('eth_')?'evm':m.startsWith('chain_')?'substrate':'solana',n.chain_family)
       assert(Array.isArray(methods[m].params) && methods[m].result)
-      assert.match(m,/^(eth_(chainId|blockNumber|getBalance|getLogs)|get(Health|Balance|AccountInfo|Transaction))$/)
+      assert.match(m,/^(eth_(chainId|blockNumber|getBalance|getLogs)|chain_get(FinalizedHead|Block)|get(Health|Balance|AccountInfo|Transaction))$/)
     }
   }
   for(const bad of [{public_endpoint:'https://example.org'},{internal:'x'},{archive_capability:true}]){
@@ -32,7 +32,7 @@ test('schema, provenance and restricted reads',()=>{
 test('generated files are current',()=>execFileSync(process.execPath,['scripts/build.mjs','--check']))
 test('standalone skills and examples',()=>{
   const names=readdirSync(root).filter(x=>!x.startsWith('.'))
-  assert.equal(names.length,4)
+  assert.equal(names.length,5)
   for(const name of names){
     const path=root+name+'/', md=read(path+'SKILL.md')
     const meta=parse(md.split('---')[1])
