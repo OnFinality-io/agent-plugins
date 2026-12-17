@@ -4,17 +4,17 @@ Recheck the linked network page after 30 days. Flag older data as stale. Live av
 
 | Network | Environment | Family | Chain ID | Transport | Public HTTPS | Documented reads |
 |---|---|---|---|---|---|---|
-| [base](https://onfinality.io/en/networks/base) | mainnet | evm | 8453 | http | https://base.api.onfinality.io/public | eth_blockNumber, eth_chainId |
-| [base-sepolia](https://onfinality.io/en/networks/base-sepolia) | testnet | evm | 84532 | http | https://base-sepolia.api.onfinality.io/public | eth_blockNumber, eth_chainId |
-| [eth](https://onfinality.io/en/networks/eth) | mainnet | evm | 1 | http, ws | https://eth.api.onfinality.io/public | eth_blockNumber, eth_chainId, eth_getBalance, eth_getLogs |
-| [arbitrum](https://onfinality.io/en/networks/arbitrum) | mainnet | evm | 42161 | http, ws | https://arbitrum.api.onfinality.io/public | eth_blockNumber, eth_chainId, eth_getLogs |
-| [optimism](https://onfinality.io/en/networks/optimism) | mainnet | evm | 10 | http, ws | https://optimism.api.onfinality.io/public | eth_blockNumber, eth_chainId, eth_getLogs |
-| [bnb](https://onfinality.io/en/networks/bnb) | mainnet | evm | 56 | http, ws | https://bnb.api.onfinality.io/public | eth_blockNumber, eth_chainId, eth_getBalance, eth_getLogs |
-| [polygon](https://onfinality.io/en/networks/polygon) | mainnet | evm | 137 | http, ws | https://polygon.api.onfinality.io/public | eth_blockNumber, eth_chainId, eth_getLogs |
-| [polygon-amoy](https://onfinality.io/en/networks/polygon-amoy) | testnet | evm | 80002 | http, ws | https://polygon-amoy.api.onfinality.io/public | eth_blockNumber |
-| [monad-mainnet](https://onfinality.io/en/networks/monad-mainnet) | mainnet | evm | 143 | http, ws | https://monad-mainnet.api.onfinality.io/public | eth_blockNumber, eth_chainId, eth_getBalance, eth_getLogs |
-| [monad-testnet](https://onfinality.io/en/networks/monad-testnet) | testnet | evm | 10143 | http, ws | https://monad-testnet.api.onfinality.io/public | eth_blockNumber |
-| [Kaia (klaytn)](https://onfinality.io/en/networks/klaytn) | mainnet | evm | 8217 | http, ws | https://klaytn.api.onfinality.io/public | eth_blockNumber, eth_chainId |
+| [Base RPC endpoint](https://onfinality.io/en/networks/base) (`base`) | mainnet | evm | 8453 | http | https://base.api.onfinality.io/public | eth_blockNumber, eth_chainId |
+| [Base Sepolia RPC endpoint](https://onfinality.io/en/networks/base-sepolia) (`base-sepolia`) | testnet | evm | 84532 | http | https://base-sepolia.api.onfinality.io/public | eth_blockNumber, eth_chainId |
+| [Ethereum RPC endpoint](https://onfinality.io/en/networks/eth) (`eth`) | mainnet | evm | 1 | http, ws | https://eth.api.onfinality.io/public | eth_blockNumber, eth_chainId, eth_getBalance, eth_getLogs |
+| [Arbitrum RPC endpoint](https://onfinality.io/en/networks/arbitrum) (`arbitrum`) | mainnet | evm | 42161 | http, ws | https://arbitrum.api.onfinality.io/public | eth_blockNumber, eth_chainId, eth_getLogs |
+| [Optimism RPC endpoint](https://onfinality.io/en/networks/optimism) (`optimism`) | mainnet | evm | 10 | http, ws | https://optimism.api.onfinality.io/public | eth_blockNumber, eth_chainId, eth_getLogs |
+| [BNB Smart Chain RPC endpoint](https://onfinality.io/en/networks/bnb) (`bnb`) | mainnet | evm | 56 | http, ws | https://bnb.api.onfinality.io/public | eth_blockNumber, eth_chainId, eth_getBalance, eth_getLogs |
+| [Polygon RPC endpoint](https://onfinality.io/en/networks/polygon) (`polygon`) | mainnet | evm | 137 | http, ws | https://polygon.api.onfinality.io/public | eth_blockNumber, eth_chainId, eth_getLogs |
+| [Polygon Amoy RPC endpoint](https://onfinality.io/en/networks/polygon-amoy) (`polygon-amoy`) | testnet | evm | 80002 | http, ws | https://polygon-amoy.api.onfinality.io/public | eth_blockNumber |
+| [Monad RPC endpoint](https://onfinality.io/en/networks/monad-mainnet) (`monad-mainnet`) | mainnet | evm | 143 | http, ws | https://monad-mainnet.api.onfinality.io/public | eth_blockNumber, eth_chainId, eth_getBalance, eth_getLogs |
+| [Monad Testnet RPC endpoint](https://onfinality.io/en/networks/monad-testnet) (`monad-testnet`) | testnet | evm | 10143 | http, ws | https://monad-testnet.api.onfinality.io/public | eth_blockNumber |
+| [Kaia RPC endpoint](https://onfinality.io/en/networks/klaytn) (`klaytn`) | mainnet | evm | 8217 | http, ws | https://klaytn.api.onfinality.io/public | eth_blockNumber, eth_chainId |
 
 ## Read parameter examples
 

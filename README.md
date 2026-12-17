@@ -4,7 +4,7 @@
 
 Give your coding assistant the network details and examples it needs to configure RPC endpoints, read EVM, Solana and Bittensor data, and diagnose failed requests. All five skills work offline without an API key or MCP server.
 
-[OnFinality](https://onfinality.io/en) · [Sign up for an API key](https://app.onfinality.io/) · [Browse networks](https://onfinality.io/en/networks)
+[OnFinality](https://onfinality.io/en) · [Sign up for an API key](https://app.onfinality.io/) · [Blockchain RPC endpoints](https://onfinality.io/en/networks)
 
 ## Quick start
 
@@ -58,7 +58,7 @@ For a quick check, use a documented public endpoint. Live reads can consume quot
 
 The [snapshot](catalog/networks.json) covers Base, Base Sepolia, Ethereum, Arbitrum One, OP Mainnet, BNB Smart Chain, Polygon PoS, Polygon Amoy, Monad mainnet and testnet, Kaia (Klaytn), Solana mainnet and Bittensor Finney. [Ten read shapes](catalog/methods.json) describe example parameters. Documented examples do not establish live availability, quotas, complete history or plan access. Review [network sources](catalog/sources.json) and [security boundaries](SECURITY.md) before use.
 
-With Python 3 and Node 22.12+ run `npm ci --ignore-scripts`, `npm test` and `npm run eval`. See [review evidence](docs/review.md) and [maintenance](CONTRIBUTING.md).
+With Python 3 and Node 22.12+ run `npm ci --ignore-scripts`, `npm test` and `npm run eval`. See the [maintenance guide](CONTRIBUTING.md).
 
 ## License
 

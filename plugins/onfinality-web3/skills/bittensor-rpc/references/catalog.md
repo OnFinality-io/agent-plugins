@@ -4,7 +4,7 @@ Recheck the linked network page after 30 days. Flag older data as stale. Live av
 
 | Network | Environment | Family | Chain ID | Transport | Public HTTPS | Documented reads |
 |---|---|---|---|---|---|---|
-| [bittensor-finney](https://onfinality.io/en/networks/bittensor-finney) | mainnet | substrate | n/a | http, ws | https://bittensor-finney.api.onfinality.io/public | chain_getFinalizedHead, chain_getBlock |
+| [Bittensor RPC endpoint](https://onfinality.io/en/networks/bittensor-finney) (`bittensor-finney`) | mainnet | substrate | n/a | http, ws | https://bittensor-finney.api.onfinality.io/public | chain_getFinalizedHead, chain_getBlock |
 
 bittensor-finney public WebSocket: `wss://bittensor-finney.api.onfinality.io/public-ws`
 

@@ -3,3 +3,11 @@ node_modules/
 .DS_Store
 onfinality-agent-distribution-plan.md
 dist/
+
+# Local planning, distribution and review material
+/internal/
+/docs/distribution*
+/docs/review*
+/docs/internal/
+/evals/review*.json
+/skills.sh.json

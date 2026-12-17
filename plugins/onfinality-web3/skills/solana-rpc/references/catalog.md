@@ -4,7 +4,7 @@ Recheck the linked network page after 30 days. Flag older data as stale. Live av
 
 | Network | Environment | Family | Chain ID | Transport | Public HTTPS | Documented reads |
 |---|---|---|---|---|---|---|
-| [solana](https://onfinality.io/en/networks/solana) | mainnet | solana | n/a | http, ws | https://solana.api.onfinality.io/public | getHealth, getBalance, getAccountInfo, getTransaction |
+| [Solana RPC endpoint](https://onfinality.io/en/networks/solana) (`solana`) | mainnet | solana | n/a | http, ws | https://solana.api.onfinality.io/public | getHealth, getBalance, getAccountInfo, getTransaction |
 
 ## Read parameter examples
 

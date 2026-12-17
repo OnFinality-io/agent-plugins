@@ -4,6 +4,11 @@ import methods from '../catalog/methods.json' with {type:'json'}
 import sources from '../catalog/sources.json' with {type:'json'}
 import pkg from '../package.json' with {type:'json'}
 const name='onfinality-web3', path='./plugins/'+name
+const networkNames={
+  base:'Base', 'base-sepolia':'Base Sepolia', eth:'Ethereum', arbitrum:'Arbitrum',
+  optimism:'Optimism', bnb:'BNB Smart Chain', polygon:'Polygon', 'polygon-amoy':'Polygon Amoy',
+  'monad-mainnet':'Monad', 'monad-testnet':'Monad Testnet', 'bittensor-finney':'Bittensor', solana:'Solana'
+}
 const homepage='https://onfinality.io/en'
 const repository='https://github.com/OnFinality-io/agent-plugins'
 const plugin={
@@ -36,9 +41,10 @@ for(const [skill,family] of Object.entries({'build-web3':null,'evm-rpc':'evm','s
     '| Network | Environment | Family | Chain ID | Transport | Public HTTPS | Documented reads |',
     '|---|---|---|---|---|---|---|']
   for(const n of rows) {
-    const label=sources.page_overrides[n.network_key]?.label
-    const title=label ? label+' ('+n.network_key+')' : n.network_key
-    lines.push('| ['+title+']('+n.docs_url+') | '+[n.environment,n.chain_family,n.chain_id??'n/a',n.protocols.join(', '),n.public_endpoint,n.documented_methods.join(', ')].join(' | ')+' |')
+    const label=sources.page_overrides[n.network_key]?.label ?? networkNames[n.network_key]
+    if(!label) throw Error('Missing network name for '+n.network_key)
+    const link='['+label+' RPC endpoint]('+n.docs_url+')'
+    lines.push('| '+link+' (`'+n.network_key+'`) | '+[n.environment,n.chain_family,n.chain_id??'n/a',n.protocols.join(', '),n.public_endpoint,n.documented_methods.join(', ')].join(' | ')+' |')
   }
   for(const n of rows.filter(n=>n.public_ws)) lines.push('',n.network_key+' public WebSocket: `'+n.public_ws+'`')
   lines.push('','## Read parameter examples','','Use these restricted parameter shapes with the corresponding network above.','')

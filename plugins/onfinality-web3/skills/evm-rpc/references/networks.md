@@ -4,11 +4,11 @@ Use the exact HTTPS URL from the [catalog](catalog.md). These are viem 2 chain e
 
 | Target | OnFinality key | viem export | Decimal | Hex | Native token |
 |---|---|---|---:|---|---|
-| [Polygon PoS](https://onfinality.io/en/networks/polygon) | polygon | polygon | 137 | 0x89 | POL |
-| [Polygon Amoy](https://onfinality.io/en/networks/polygon-amoy) | polygon-amoy | polygonAmoy | 80002 | 0x13882 | POL |
-| [Monad mainnet](https://onfinality.io/en/networks/monad-mainnet) | monad-mainnet | monad | 143 | 0x8f | MON |
-| [Monad testnet](https://onfinality.io/en/networks/monad-testnet) | monad-testnet | monadTestnet | 10143 | 0x279f | MON |
-| [Kaia mainnet](https://onfinality.io/en/networks/klaytn) | klaytn | kaia | 8217 | 0x2019 | KAIA |
+| [Polygon RPC endpoint](https://onfinality.io/en/networks/polygon) | polygon | polygon | 137 | 0x89 | POL |
+| [Polygon Amoy RPC](https://onfinality.io/en/networks/polygon-amoy) | polygon-amoy | polygonAmoy | 80002 | 0x13882 | POL |
+| [Monad RPC endpoint](https://onfinality.io/en/networks/monad-mainnet) | monad-mainnet | monad | 143 | 0x8f | MON |
+| [Monad Testnet RPC](https://onfinality.io/en/networks/monad-testnet) | monad-testnet | monadTestnet | 10143 | 0x279f | MON |
+| [Kaia RPC endpoint](https://onfinality.io/en/networks/klaytn) | klaytn | kaia | 8217 | 0x2019 | KAIA |
 
 For Polygon zkEVM or Kaia testnet, verify a separate endpoint. Kaia retains the klaytn hostname. Never replace it with kaia. Testnets can expose a different method set. If eth_chainId is unavailable, stop until identity is independently confirmed.
 
