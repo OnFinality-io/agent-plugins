@@ -1,10 +1,10 @@
-# Public documentation snapshot • 2026-12-17
+# Public documentation snapshot
 
 Recheck the linked network page after 30 days. Flag older data as stale. Live availability, authenticated URL templates, plan limits and archive coverage are unknown. Use an explicit public WebSocket URL where listed. Otherwise confirm the exact URL in the console.
 
-| Network | Environment | Family | Chain ID | Transport | Public HTTPS | Documented reads |
-|---|---|---|---|---|---|---|
-| [Solana RPC endpoint](https://onfinality.io/en/networks/solana) (`solana`) | mainnet | solana | n/a | http, ws | https://solana.api.onfinality.io/public | getHealth, getBalance, getAccountInfo, getTransaction |
+| Network | Environment | Family | EVM chain ID | Transport | Public HTTPS | Documented reads | Reviewed |
+|---|---|---|---|---|---|---|---|
+| [Solana RPC endpoint](https://onfinality.io/en/networks/solana) (`solana`) | mainnet | solana | n/a | http, ws | https://solana.api.onfinality.io/public | getHealth, getBalance, getAccountInfo, getTransaction | 2026-12-17 |
 
 ## Read parameter examples
 

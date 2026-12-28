@@ -79,3 +79,34 @@ sys.modules[module.__name__] = module
     assert.equal(result.toString().trim(),['123 9007199254740993','123 7 2'][i])
   })
 })
+
+test('network skills include only their own reviewed targets and anchors',()=>{
+  const scopes={
+    polygon:['polygon','polygon-amoy'], bsc:['bnb','bnb-testnet'], gnosis:['gnosis'],
+    peaq:['peaq'], dymension:['dymension'], polkadot:['polkadot'], bittensor:['bittensor-finney']
+  }
+  for(const [name,keys] of Object.entries(scopes)){
+    const page=readFileSync('plugins/onfinality-web3/skills/'+name+'-rpc/SKILL.md','utf8')
+    const table=ref(name+'-rpc','catalog')
+    for(const n of catalog.networks){
+      assert.equal(table.includes(']('+n.docs_url+')'),keys.includes(n.network_key))
+      if(keys.includes(n.network_key)){
+        assert(page.includes(' RPC endpoint]('+n.docs_url+')'))
+        for(const method of n.documented_methods) assert(table.includes('['+method+']('))
+      }
+    }
+  }
+})
+test('EVM IDs, native interfaces and testnets remain distinct',()=>{
+  for(const [key,alias] of Object.entries({peaq:'peaq',dymension:'dymension',gnosis:'gnosis',bnb:'bsc','bnb-testnet':'bscTestnet'})){
+    const n=network(key)
+    assert.equal(n.chain_id,chains[alias].id)
+    assert.equal(n.environment,chains[alias].testnet?'testnet':'mainnet')
+    assert(ref('evm-rpc','catalog').includes(n.public_endpoint))
+  }
+  assert(!ref('evm-rpc','catalog').includes('chain_getBlock'))
+  assert.equal(network('polkadot').chain_id,null)
+  const hub=network('dymension')
+  for(const field of ['cometbft','rest','hub_id']) assert(ref('dymension-rpc','catalog').includes(hub[field]))
+  assert.equal(hub.hub_id,'dymension_1100-1')
+})

@@ -2,7 +2,7 @@
 
 # OnFinality Web3 skills
 
-Give your coding assistant the network details and examples it needs to configure RPC endpoints, read EVM, Solana and Bittensor data, and diagnose failed requests. All five skills work offline without an API key or MCP server.
+Give your coding assistant the network details and examples it needs to configure RPC endpoints, read EVM, Solana, Substrate and Cosmos data, and diagnose failed requests. All eleven skills work offline without an API key or MCP server.
 
 [OnFinality](https://onfinality.io/en) · [Sign up for an API key](https://app.onfinality.io/) · [Blockchain RPC endpoints](https://onfinality.io/en/networks)
 
@@ -23,6 +23,12 @@ Start a new session and ask your assistant to “Set up Base Sepolia for my app.
 | [build-web3](plugins/onfinality-web3/skills/build-web3/SKILL.md) | Configure Base Sepolia without MCP and check the chain ID. |
 | [evm-rpc](plugins/onfinality-web3/skills/evm-rpc/SKILL.md) | Read ETH in wei with viem and page Transfer logs over blocks 100–305. |
 | [bittensor-rpc](plugins/onfinality-web3/skills/bittensor-rpc/SKILL.md) | Find the finalized height on Finney and read a subnet metagraph at that block. |
+| [polygon-rpc](plugins/onfinality-web3/skills/polygon-rpc/SKILL.md) | Check Polygon PoS versus Amoy before reading token events. |
+| [bsc-rpc](plugins/onfinality-web3/skills/bsc-rpc/SKILL.md) | Compare BNB Smart Chain mainnet and testnet and read native BNB. |
+| [gnosis-rpc](plugins/onfinality-web3/skills/gnosis-rpc/SKILL.md) | Read a Safe’s xDAI balance and distinguish it from GNO. |
+| [peaq-rpc](plugins/onfinality-web3/skills/peaq-rpc/SKILL.md) | Verify peaq EVM identity and read a native Substrate block. |
+| [dymension-rpc](plugins/onfinality-web3/skills/dymension-rpc/SKILL.md) | Compare the Hub EVM height with CometBFT status. |
+| [polkadot-rpc](plugins/onfinality-web3/skills/polkadot-rpc/SKILL.md) | Check Polkadot Relay Chain health and resolve a finalized block. |
 | [solana-rpc](plugins/onfinality-web3/skills/solana-rpc/SKILL.md) | Explain a null v0 transaction result at confirmed commitment. |
 | [rpc-troubleshooting](plugins/onfinality-web3/skills/rpc-troubleshooting/SKILL.md) | Distinguish HTTP 429 from a JSON-RPC parameter error. |
 
@@ -32,7 +38,7 @@ To choose multiple skills, run `npx skills add OnFinality-io/agent-plugins` and 
 
 ## Install the full plugin
 
-Choose the plugin installation below if you want all five skills together. Skip the standalone installation in that case.
+Choose the plugin installation below if you want all eleven skills together. Skip the standalone installation in that case.
 
 ### Codex
 
@@ -56,7 +62,7 @@ For a quick check, use a documented public endpoint. Live reads can consume quot
 
 ## Coverage and verification
 
-The [snapshot](catalog/networks.json) covers Base, Base Sepolia, Ethereum, Arbitrum One, OP Mainnet, BNB Smart Chain, Polygon PoS, Polygon Amoy, Monad mainnet and testnet, Kaia (Klaytn), Solana mainnet and Bittensor Finney. [Ten read shapes](catalog/methods.json) describe example parameters. Documented examples do not establish live availability, quotas, complete history or plan access. Review [network sources](catalog/sources.json) and [security boundaries](SECURITY.md) before use.
+The [snapshot](catalog/networks.json) covers Base, Base Sepolia, Ethereum, Arbitrum One, OP Mainnet, BNB Smart Chain mainnet and testnet, Gnosis, peaq, Dymension Hub, Polkadot Relay Chain, Polygon PoS, Polygon Amoy, Monad mainnet and testnet, Kaia (Klaytn), Solana mainnet and Bittensor Finney. [Thirteen JSON-RPC read shapes](catalog/methods.json) describe example parameters. Documented examples do not establish live availability, quotas, complete history or plan access. Review [network sources](catalog/sources.json) and [security boundaries](SECURITY.md) before use.
 
 With Python 3 and Node 22.12+ run `npm ci --ignore-scripts`, `npm test` and `npm run eval`. See the [maintenance guide](CONTRIBUTING.md).
 

@@ -7,9 +7,23 @@
   "evm": "https://ethereum.org/en/developers/docs/apis/json-rpc/",
   "solana": "https://solana.com/docs/rpc/http",
   "substrate": "https://polkadot.js.org/docs/substrate/rpc/#chain",
+  "system": "https://polkadot.js.org/docs/substrate/rpc/#system",
   "page_overrides": {
+    "polygon": {"verified_at":"2026-12-28","public_ws":"wss://polygon.api.onfinality.io/public-ws"},
+    "bnb": {"verified_at":"2026-12-28","public_ws":"wss://bnb.api.onfinality.io/public-ws"},
+    "bnb-testnet": {"verified_at":"2026-12-28","protocols":["http","ws"],"public_ws":"wss://bnb-testnet.api.onfinality.io/public-ws"},
+    "gnosis": {"verified_at":"2026-12-28"},
+    "peaq": {"verified_at":"2026-12-28","protocols":["http","ws"],"public_ws":"wss://peaq.api.onfinality.io/public-ws"},
+    "polkadot": {"verified_at":"2026-12-28","protocols":["http","ws"],"public_ws":"wss://polkadot.api.onfinality.io/public-ws"},
+    "dymension": {
+      "verified_at":"2026-12-28","protocols":["http","ws"],
+      "public_ws":"wss://dymension.api.onfinality.io/public-ws",
+      "cometbft":"https://dymension.api.onfinality.io/tendermint/public",
+      "rest":"https://dymension.api.onfinality.io/rest/public",
+      "hub_id":"dymension_1100-1"
+    },
     "klaytn": {"protocols":["http","ws"],"label":"Kaia"},
-    "polygon-amoy": {"protocols":["http","ws"]},
+    "polygon-amoy": {"verified_at":"2026-12-28","public_ws":"wss://polygon-amoy.api.onfinality.io/public-ws","protocols":["http","ws"]},
     "monad-mainnet": {"protocols":["http","ws"]},
     "monad-testnet": {"protocols":["http","ws"],"environment":"testnet"},
     "bittensor-finney": {"public_ws":"wss://bittensor-finney.api.onfinality.io/public-ws"}
@@ -27,6 +41,11 @@
     "monad-testnet": ["eth_blockNumber"],
     "klaytn": ["eth_blockNumber","eth_chainId"],
     "bittensor-finney": ["chain_getFinalizedHead","chain_getBlock"],
+    "gnosis": ["eth_blockNumber","eth_chainId","eth_getBalance"],
+    "bnb-testnet": ["eth_blockNumber"],
+    "peaq": ["eth_chainId","chain_getBlock","chain_getBlockHash"],
+    "dymension": ["eth_chainId","eth_blockNumber"],
+    "polkadot": ["system_chain","system_health","chain_getFinalizedHead","chain_getBlock"],
     "solana": ["getHealth","getBalance","getAccountInfo","getTransaction"]
   }
 }

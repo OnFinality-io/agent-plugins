@@ -122,6 +122,7 @@
         "http",
         "ws"
       ],
+      "public_ws": "wss://bnb.api.onfinality.io/public-ws",
       "public_endpoint": "https://bnb.api.onfinality.io/public",
       "authenticated_endpoint_template": "unknown",
       "documented_methods": [
@@ -134,7 +135,7 @@
       "archive_capability": "unknown",
       "method_constraints": "unknown",
       "docs_url": "https://onfinality.io/en/networks/bnb",
-      "verified_at": "2026-12-17",
+      "verified_at": "2026-12-28",
       "source": "public network page"
     },
     {
@@ -146,6 +147,7 @@
         "http",
         "ws"
       ],
+      "public_ws": "wss://polygon.api.onfinality.io/public-ws",
       "public_endpoint": "https://polygon.api.onfinality.io/public",
       "authenticated_endpoint_template": "unknown",
       "documented_methods": [
@@ -157,7 +159,7 @@
       "archive_capability": "unknown",
       "method_constraints": "unknown",
       "docs_url": "https://onfinality.io/en/networks/polygon",
-      "verified_at": "2026-12-17",
+      "verified_at": "2026-12-28",
       "source": "public network page"
     },
     {
@@ -169,6 +171,7 @@
         "http",
         "ws"
       ],
+      "public_ws": "wss://polygon-amoy.api.onfinality.io/public-ws",
       "public_endpoint": "https://polygon-amoy.api.onfinality.io/public",
       "authenticated_endpoint_template": "unknown",
       "documented_methods": [
@@ -178,7 +181,7 @@
       "archive_capability": "unknown",
       "method_constraints": "unknown",
       "docs_url": "https://onfinality.io/en/networks/polygon-amoy",
-      "verified_at": "2026-12-17",
+      "verified_at": "2026-12-28",
       "source": "public network page"
     },
     {
@@ -269,6 +272,125 @@
       "method_constraints": "unknown",
       "docs_url": "https://onfinality.io/en/networks/bittensor-finney",
       "verified_at": "2026-12-17",
+      "source": "public network page"
+    },
+    {
+      "network_key": "gnosis",
+      "chain_family": "evm",
+      "chain_id": 100,
+      "environment": "mainnet",
+      "protocols": [
+        "http"
+      ],
+      "public_endpoint": "https://gnosis.api.onfinality.io/public",
+      "authenticated_endpoint_template": "unknown",
+      "documented_methods": [
+        "eth_blockNumber",
+        "eth_chainId",
+        "eth_getBalance"
+      ],
+      "supported_methods": "unknown",
+      "archive_capability": "unknown",
+      "method_constraints": "unknown",
+      "docs_url": "https://onfinality.io/en/networks/gnosis",
+      "verified_at": "2026-12-28",
+      "source": "public network page"
+    },
+    {
+      "network_key": "bnb-testnet",
+      "chain_family": "evm",
+      "chain_id": 97,
+      "environment": "testnet",
+      "protocols": [
+        "http",
+        "ws"
+      ],
+      "public_ws": "wss://bnb-testnet.api.onfinality.io/public-ws",
+      "public_endpoint": "https://bnb-testnet.api.onfinality.io/public",
+      "authenticated_endpoint_template": "unknown",
+      "documented_methods": [
+        "eth_blockNumber"
+      ],
+      "supported_methods": "unknown",
+      "archive_capability": "unknown",
+      "method_constraints": "unknown",
+      "docs_url": "https://onfinality.io/en/networks/bnb-testnet",
+      "verified_at": "2026-12-28",
+      "source": "public network page"
+    },
+    {
+      "network_key": "peaq",
+      "chain_family": "substrate",
+      "chain_id": 3338,
+      "environment": "mainnet",
+      "protocols": [
+        "http",
+        "ws"
+      ],
+      "public_ws": "wss://peaq.api.onfinality.io/public-ws",
+      "public_endpoint": "https://peaq.api.onfinality.io/public",
+      "authenticated_endpoint_template": "unknown",
+      "documented_methods": [
+        "eth_chainId",
+        "chain_getBlock",
+        "chain_getBlockHash"
+      ],
+      "supported_methods": "unknown",
+      "archive_capability": "unknown",
+      "method_constraints": "unknown",
+      "docs_url": "https://onfinality.io/en/networks/peaq",
+      "verified_at": "2026-12-28",
+      "source": "public network page"
+    },
+    {
+      "network_key": "dymension",
+      "chain_family": "cosmos",
+      "chain_id": 1100,
+      "environment": "mainnet",
+      "protocols": [
+        "http",
+        "ws"
+      ],
+      "public_ws": "wss://dymension.api.onfinality.io/public-ws",
+      "cometbft": "https://dymension.api.onfinality.io/tendermint/public",
+      "rest": "https://dymension.api.onfinality.io/rest/public",
+      "hub_id": "dymension_1100-1",
+      "public_endpoint": "https://dymension.api.onfinality.io/public",
+      "authenticated_endpoint_template": "unknown",
+      "documented_methods": [
+        "eth_chainId",
+        "eth_blockNumber"
+      ],
+      "supported_methods": "unknown",
+      "archive_capability": "unknown",
+      "method_constraints": "unknown",
+      "docs_url": "https://onfinality.io/en/networks/dymension",
+      "verified_at": "2026-12-28",
+      "source": "public network page"
+    },
+    {
+      "network_key": "polkadot",
+      "chain_family": "substrate",
+      "chain_id": null,
+      "environment": "mainnet",
+      "protocols": [
+        "http",
+        "ws"
+      ],
+      "public_ws": "wss://polkadot.api.onfinality.io/public-ws",
+      "public_endpoint": "https://polkadot.api.onfinality.io/public",
+      "authenticated_endpoint_template": "unknown",
+      "documented_methods": [
+        "system_chain",
+        "system_health",
+        "chain_getFinalizedHead",
+        "chain_getBlock"
+      ],
+      "supported_methods": "unknown",
+      "archive_capability": "unknown",
+      "method_constraints": "unknown",
+      "docs_url": "https://onfinality.io/en/networks/polkadot",
+      "verified_at": "2026-12-28",
       "source": "public network page"
     },
     {

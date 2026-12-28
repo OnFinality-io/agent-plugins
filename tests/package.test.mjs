@@ -16,13 +16,17 @@ test('schema, provenance and restricted reads',()=>{
   for(const n of networks){
     assert.equal(n.docs_url,'https://onfinality.io/en/networks/'+n.network_key)
     assert.equal(n.public_endpoint,'https://'+n.network_key+'.api.onfinality.io/public')
-    assert.equal(n.verified_at,sources.verified_at)
-    assert.equal(n.chain_id===null,n.chain_family!=='evm')
+    const page=sources.page_overrides[n.network_key] ?? {}
+    assert.equal(n.verified_at,page.verified_at ?? sources.verified_at)
+    assert.equal(n.public_ws,page.public_ws)
+    if(n.public_ws) assert.equal(n.public_ws,'wss://'+n.network_key+'.api.onfinality.io/public-ws')
+    assert.equal(n.chain_id!==null,n.documented_methods.some(m=>m.startsWith('eth_')))
     assert.deepEqual(n.documented_methods,sources.reviewed[n.network_key])
     for(const m of n.documented_methods){
-      assert.equal(m.startsWith('eth_')?'evm':m.startsWith('chain_')?'substrate':'solana',n.chain_family)
+      if(m.startsWith('eth_')) assert(['evm','cosmos'].includes(n.chain_family)||n.network_key==='peaq')
+      else assert.equal(m.startsWith('get')?'solana':'substrate',n.chain_family)
       assert(Array.isArray(methods[m].params) && methods[m].result)
-      assert.match(m,/^(eth_(chainId|blockNumber|getBalance|getLogs)|chain_get(FinalizedHead|Block)|get(Health|Balance|AccountInfo|Transaction))$/)
+      assert.match(m,/^(eth_(chainId|blockNumber|getBalance|getLogs)|chain_get(FinalizedHead|Block|BlockHash)|system_(chain|health)|get(Health|Balance|AccountInfo|Transaction))$/)
     }
   }
   for(const bad of [{public_endpoint:'https://example.org'},{internal:'x'},{archive_capability:true}]){
@@ -32,7 +36,7 @@ test('schema, provenance and restricted reads',()=>{
 test('generated files are current',()=>execFileSync(process.execPath,['scripts/build.mjs','--check']))
 test('standalone skills and examples',()=>{
   const names=readdirSync(root).filter(x=>!x.startsWith('.'))
-  assert.equal(names.length,5)
+  assert.equal(names.length,11)
   for(const name of names){
     const path=root+name+'/', md=read(path+'SKILL.md')
     const meta=parse(md.split('---')[1])
@@ -45,7 +49,14 @@ test('standalone skills and examples',()=>{
       if(lang==='js') execFileSync(process.execPath,['--input-type=module','--check'],{input:code})
       else execFileSync('bash',['-n'],{input:code})
       if(code.startsWith('curl ')){
+        if(!code.includes(" -d '")){
+          const hub=networks.find(n=>n.network_key==='dymension')
+          assert.equal(name,'dymension-rpc')
+          assert.equal(code.trim(),'curl -fsS --max-time 10 '+hub.cometbft+'/status')
+          continue
+        }
         const n=networks.find(n=>code.includes(n.public_endpoint+' '))
+        assert(read(path+'references/catalog.md').includes(n.public_endpoint))
         const body=JSON.parse(code.match(/-d '([^']+)'/)[1])
         assert(n.documented_methods.includes(body.method))
         assert.equal(body.params.length,methods[body.method].params.length)

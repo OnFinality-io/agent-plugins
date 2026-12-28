@@ -1,5 +1,10 @@
 # Changes
 
+## 0.3.0 • Unreleased
+
+- Add Polygon, Gnosis, peaq, Dymension, Polkadot and BSC skills with standalone references.
+- Distinguish EVM IDs from native network identity and record review dates per network.
+
 ## 0.2.0 • Unreleased
 
 - Add Polygon PoS, Amoy, Monad mainnet and testnet, and Kaia to the EVM skill.

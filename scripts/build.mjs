@@ -5,6 +5,7 @@ import sources from '../catalog/sources.json' with {type:'json'}
 import pkg from '../package.json' with {type:'json'}
 const name='onfinality-web3', path='./plugins/'+name
 const networkNames={
+  gnosis:'Gnosis', peaq:'peaq', dymension:'Dymension', polkadot:'Polkadot', 'bnb-testnet':'BSC Testnet',
   base:'Base', 'base-sepolia':'Base Sepolia', eth:'Ethereum', arbitrum:'Arbitrum',
   optimism:'Optimism', bnb:'BNB Smart Chain', polygon:'Polygon', 'polygon-amoy':'Polygon Amoy',
   'monad-mainnet':'Monad', 'monad-testnet':'Monad Testnet', 'bittensor-finney':'Bittensor', solana:'Solana'
@@ -14,7 +15,7 @@ const repository='https://github.com/OnFinality-io/agent-plugins'
 const plugin={
   name, author:{name:'OnFinality',url:homepage}, version:pkg.version,
   homepage, repository, license:pkg.license,
-  description:'Configure OnFinality RPC, read EVM, Solana and Bittensor data and troubleshoot requests.'
+  description:'Configure OnFinality RPC and troubleshoot EVM, Solana, Substrate and Cosmos reads.'
 }
 function output(file,text){
   if(existsSync(file) && readFileSync(file,'utf8')===text) return
@@ -33,23 +34,34 @@ save(path+'/.codex-plugin/plugin.json',{
   }
 })
 save('.claude-plugin/marketplace.json',{name:'onfinality',description:plugin.description,owner:{name:'OnFinality'},plugins:[{name,source:path}]})
-for(const [skill,family] of Object.entries({'build-web3':null,'evm-rpc':'evm','solana-rpc':'solana','bittensor-rpc':'substrate','rpc-troubleshooting':null})){
+const selections={
+  'build-web3':null, 'rpc-troubleshooting':null, 'evm-rpc':catalog.networks.filter(n=>n.chain_id!==null).map(n=>n.network_key),
+  'solana-rpc':['solana'], 'bittensor-rpc':['bittensor-finney'], 'polygon-rpc':['polygon','polygon-amoy'],
+  'bsc-rpc':['bnb','bnb-testnet'], 'gnosis-rpc':['gnosis'], 'peaq-rpc':['peaq'],
+  'dymension-rpc':['dymension'], 'polkadot-rpc':['polkadot']
+}
+for(const [skill,keys] of Object.entries(selections)){
   output(path+'/skills/'+skill+'/LICENSE',license)
-  const rows=catalog.networks.filter(n=>!family||family===n.chain_family)
-  const lines=['# Public documentation snapshot • '+sources.verified_at,'',
+  const rows=catalog.networks.filter(n=>!keys||keys.includes(n.network_key)).map(n=>
+    skill==='evm-rpc' ? {...n,documented_methods:n.documented_methods.filter(m=>m.startsWith('eth_'))} : n)
+  if(keys && rows.length!==keys.length) throw Error('Missing network for '+skill)
+  const lines=['# Public documentation snapshot','',
     'Recheck the linked network page after 30 days. Flag older data as stale. Live availability, authenticated URL templates, plan limits and archive coverage are unknown. Use an explicit public WebSocket URL where listed. Otherwise confirm the exact URL in the console.','',
-    '| Network | Environment | Family | Chain ID | Transport | Public HTTPS | Documented reads |',
-    '|---|---|---|---|---|---|---|']
+    '| Network | Environment | Family | EVM chain ID | Transport | Public HTTPS | Documented reads | Reviewed |',
+    '|---|---|---|---|---|---|---|---|']
   for(const n of rows) {
     const label=sources.page_overrides[n.network_key]?.label ?? networkNames[n.network_key]
     if(!label) throw Error('Missing network name for '+n.network_key)
     const link='['+label+' RPC endpoint]('+n.docs_url+')'
-    lines.push('| '+link+' (`'+n.network_key+'`) | '+[n.environment,n.chain_family,n.chain_id??'n/a',n.protocols.join(', '),n.public_endpoint,n.documented_methods.join(', ')].join(' | ')+' |')
+    lines.push('| '+link+' (`'+n.network_key+'`) | '+[n.environment,n.chain_family,n.chain_id??'n/a',n.protocols.join(', '),n.public_endpoint,n.documented_methods.join(', '),n.verified_at].join(' | ')+' |')
   }
   for(const n of rows.filter(n=>n.public_ws)) lines.push('',n.network_key+' public WebSocket: `'+n.public_ws+'`')
+  for(const n of rows.filter(n=>n.cometbft && skill!=='evm-rpc')){
+    lines.push('', 'Hub ID `'+n.hub_id+'` · CometBFT `'+n.cometbft+'` · REST `'+n.rest+'`')
+  }
   lines.push('','## Read parameter examples','','Use these restricted parameter shapes with the corresponding network above.','')
   for(const m of new Set(rows.flatMap(n=>n.documented_methods))){
-    const family=rows.find(n=>n.documented_methods.includes(m)).chain_family
+    const family=m.startsWith('eth_')?'evm':m.startsWith('chain_')?'substrate':m.startsWith('system_')?'system':'solana'
     const url=family==='solana'?sources.solana+'/'+m.toLowerCase():sources[family]
     lines.push('- ['+m+']('+url+') `'+JSON.stringify(methods[m].params)+'` → '+methods[m].result)
   }

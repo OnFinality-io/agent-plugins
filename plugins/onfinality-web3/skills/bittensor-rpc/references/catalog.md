@@ -1,10 +1,10 @@
-# Public documentation snapshot • 2026-12-17
+# Public documentation snapshot
 
 Recheck the linked network page after 30 days. Flag older data as stale. Live availability, authenticated URL templates, plan limits and archive coverage are unknown. Use an explicit public WebSocket URL where listed. Otherwise confirm the exact URL in the console.
 
-| Network | Environment | Family | Chain ID | Transport | Public HTTPS | Documented reads |
-|---|---|---|---|---|---|---|
-| [Bittensor RPC endpoint](https://onfinality.io/en/networks/bittensor-finney) (`bittensor-finney`) | mainnet | substrate | n/a | http, ws | https://bittensor-finney.api.onfinality.io/public | chain_getFinalizedHead, chain_getBlock |
+| Network | Environment | Family | EVM chain ID | Transport | Public HTTPS | Documented reads | Reviewed |
+|---|---|---|---|---|---|---|---|
+| [Bittensor RPC endpoint](https://onfinality.io/en/networks/bittensor-finney) (`bittensor-finney`) | mainnet | substrate | n/a | http, ws | https://bittensor-finney.api.onfinality.io/public | chain_getFinalizedHead, chain_getBlock | 2026-12-17 |
 
 bittensor-finney public WebSocket: `wss://bittensor-finney.api.onfinality.io/public-ws`
 

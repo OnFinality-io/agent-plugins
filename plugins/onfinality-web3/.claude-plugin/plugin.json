@@ -4,10 +4,10 @@
     "name": "OnFinality",
     "url": "https://onfinality.io/en"
   },
-  "version": "0.2.0",
+  "version": "0.3.0",
   "homepage": "https://onfinality.io/en",
   "repository": "https://github.com/OnFinality-io/agent-plugins",
   "license": "MIT",
-  "description": "Configure OnFinality RPC, read EVM, Solana and Bittensor data and troubleshoot requests.",
+  "description": "Configure OnFinality RPC and troubleshoot EVM, Solana, Substrate and Cosmos reads.",
   "icon": "./assets/icon.png"
 }
