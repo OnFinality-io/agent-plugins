@@ -42,6 +42,15 @@ test('standalone skills and examples',()=>{
     const meta=parse(md.split('---')[1])
     assert.equal(meta.name,name)
     assert(meta.description.length>30)
+    for(const key of ['allowed-tools','version','author','license','compatibility']){
+      assert.equal(typeof meta[key],'string',name+' '+key)
+      assert(meta[key].trim(),name+' '+key)
+    }
+    assert(Array.isArray(meta.tags) && meta.tags.length,name+' tags')
+    const headings=new Set(md.match(/^## .+$/gm))
+    for(const section of ['Overview','Prerequisites','Instructions','Output','Error Handling','Examples','Resources']){
+      assert(headings.has('## '+section),name+' missing '+section)
+    }
     for(const [,link] of md.matchAll(/\]\((?!https:)([^)]+)\)/g)) assert(existsSync(path+link))
     const examples=[...md.matchAll(/```(bash|js)\n([\s\S]*?)```/g)]
     assert(examples.length>=2)
