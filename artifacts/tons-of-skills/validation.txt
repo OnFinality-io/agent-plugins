@@ -1,0 +1,32 @@
+🔍 CLAUDE CODE PLUGIN VALIDATOR v7.0 / schema 4.1.0 (marketplace tier)
+   Plugin mode: /private/tmp/tons-onf.g2j7ZC/preview/plugins/api-development/onfinality-web3
+======================================================================
+
+   WARN: [frontmatter] 'author' best practice: include email (Name <email>)
+   WARN: Body may contain time-sensitive information (dates, versions) that could go stale
+   WARN: [frontmatter] 'author' best practice: include email (Name <email>)
+   WARN: Body may contain time-sensitive information (dates, versions) that could go stale
+   WARN: [frontmatter] 'author' best practice: include email (Name <email>)
+   WARN: [frontmatter] 'author' best practice: include email (Name <email>)
+   WARN: Body may contain time-sensitive information (dates, versions) that could go stale
+   WARN: [frontmatter] 'author' best practice: include email (Name <email>)
+   WARN: Body may contain time-sensitive information (dates, versions) that could go stale
+   WARN: [frontmatter] 'author' best practice: include email (Name <email>)
+   WARN: Body may contain time-sensitive information (dates, versions) that could go stale
+   WARN: [frontmatter] 'author' best practice: include email (Name <email>)
+   WARN: Body may contain time-sensitive information (dates, versions) that could go stale
+   WARN: [frontmatter] 'author' best practice: include email (Name <email>)
+   WARN: Body may contain time-sensitive information (dates, versions) that could go stale
+   WARN: [frontmatter] 'author' best practice: include email (Name <email>)
+   WARN: Body may contain time-sensitive information (dates, versions) that could go stale
+   WARN: [frontmatter] 'author' best practice: include email (Name <email>)
+   WARN: Body may contain time-sensitive information (dates, versions) that could go stale
+   WARN: [frontmatter] 'author' best practice: include email (Name <email>)
+   WARN: Body may contain time-sensitive information (dates, versions) that could go stale
+   WARN: [frontmatter] 'author' best practice: include email (Name <email>)
+   WARN: Body may contain time-sensitive information (dates, versions) that could go stale
+
+   Skills: 12, Agents: 0
+   Average skill score: 99.3/100
+validate-unicode-hygiene: scanned 12 files
+validate-unicode-hygiene: 0 BLOCKER, 0 MAJOR, 0 MINOR

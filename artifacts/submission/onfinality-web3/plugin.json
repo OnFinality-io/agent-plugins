@@ -1,0 +1,45 @@
+{
+  "name": "onfinality-web3",
+  "author": {
+    "name": "OnFinality",
+    "url": "https://onfinality.io/en"
+  },
+  "version": "0.3.0",
+  "homepage": "https://onfinality.io/en",
+  "repository": "https://github.com/OnFinality-io/agent-plugins",
+  "license": "MIT",
+  "description": "Configure OnFinality RPC and troubleshoot EVM, Solana, Substrate and Cosmos reads.",
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "OnFinality Web3",
+        "developerName": "OnFinality",
+        "shortDescription": "Web3 RPC setup and debugging",
+        "websiteURL": "https://onfinality.io",
+        "logo": "./assets/icon.png",
+        "longDescription": "Configure OnFinality RPC and troubleshoot EVM, Solana, Substrate and Cosmos reads.",
+        "category": "Developer Tools",
+        "composerIcon": "./assets/icon.png",
+        "defaultPrompt": [
+          "Help me configure an OnFinality RPC endpoint.",
+          "Help me troubleshoot an RPC request."
+        ],
+        "privacyPolicyURL": "https://onfinality.io/en/privacy",
+        "termsOfServiceURL": "https://onfinality.io/en/terms",
+        "supportURL": "https://onfinality.io/en/contact-us"
+      },
+      "review": {
+        "prompts": [
+          "Help me configure an OnFinality RPC endpoint.",
+          "Help me troubleshoot an RPC request."
+        ],
+        "commerce": false
+      },
+      "publication": {
+        "release_notes": "Initial public submission of OnFinality Web3 RPC configuration and troubleshooting skills.",
+        "countries": []
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+[1m[36m🔒 Scanning synced content for injected payloads…
+[0m
+[2mScanned 47 file(s)
+[0m
+[35m  ℹ plugins/api-development/onfinality-web3/skills/onfinality-rpc/scripts/logs.mjs:19 [FLAG] outbound-network-js — outbound network call in a JS script[0m
+[2m      matched: fetch([0m
+[35m  ℹ plugins/api-development/onfinality-web3/skills/evm-rpc/scripts/logs.mjs:19 [FLAG] outbound-network-js — outbound network call in a JS script[0m
+[2m      matched: fetch([0m
+[1m
+📊 0 REFUSE · 0 CHALLENGE · 2 FLAG · 0 waived
+[0m
+[32m✅ No blocking findings.
+[0m
