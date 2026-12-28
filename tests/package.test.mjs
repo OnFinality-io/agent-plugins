@@ -36,7 +36,7 @@ test('schema, provenance and restricted reads',()=>{
 test('generated files are current',()=>execFileSync(process.execPath,['scripts/build.mjs','--check']))
 test('standalone skills and examples',()=>{
   const names=readdirSync(root).filter(x=>!x.startsWith('.'))
-  assert.equal(names.length,11)
+  assert.equal(names.length,12)
   for(const name of names){
     const path=root+name+'/', md=read(path+'SKILL.md')
     const meta=parse(md.split('---')[1])
@@ -88,4 +88,25 @@ test('run viem and ethers snippets against mocked transports',()=>{
     const result=execFileSync(process.execPath,['--input-type=module'],{input:setup+'\n'+code,timeout:5000})
     assert.equal(result.toString().trim(),expected[i])
   })
+})
+
+test('RPC collection includes every specialist and resolves links inside its own directory',()=>{
+  const dir=root+'onfinality-rpc/'
+  const index=read(dir+'SKILL.md')
+  for(const name of readdirSync(root).filter(n=>!n.startsWith('.') && n!=='onfinality-rpc')){
+    assert(index.includes('](references/'+name+'.md)'),name)
+  }
+  const catalog=read(dir+'references/catalog.md')
+  const anchors=[...index.matchAll(/\[([^\]]+ RPC endpoint)\]\((https:\/\/onfinality\.io\/en\/networks\/[^)]+)\)/g)]
+  assert.deepEqual(anchors.map(m=>m[2]).sort(),networks.map(n=>n.docs_url).sort())
+  for(const network of networks) assert(catalog.includes(network.public_endpoint))
+  const base=new URL('../'+dir,import.meta.url)
+  const pending=new Set([new URL('SKILL.md',base).href])
+  for(const file of pending){
+    for(const [,link] of read(new URL(file)).matchAll(/\]\((?!https:)([^)]+)\)/g)){
+      const target=new URL(link,file)
+      assert(target.href.startsWith(base.href) && existsSync(target),target.href)
+      if(target.pathname.endsWith('.md')) pending.add(target.href)
+    }
+  }
 })

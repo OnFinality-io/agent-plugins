@@ -2,13 +2,19 @@
 
 # OnFinality Web3 skills
 
-Give your coding assistant the network details and examples it needs to configure RPC endpoints, read EVM, Solana, Substrate and Cosmos data, and diagnose failed requests. All eleven skills work offline without an API key or MCP server.
+Give your coding assistant the network details and examples it needs to configure RPC endpoints, read EVM, Solana, Substrate and Cosmos data, and diagnose failed requests. The collection and all eleven individual skills work offline without an API key or MCP server.
 
 [OnFinality](https://onfinality.io/en) · [Sign up for an API key](https://app.onfinality.io/) · [Blockchain RPC endpoints](https://onfinality.io/en/networks)
 
 ## Quick start
 
-Run this in your project to install the network setup skill.
+Install [onfinality-rpc](plugins/onfinality-web3/skills/onfinality-rpc/SKILL.md) for all 11 guides, the offline network catalog and both helper scripts in one skill.
+
+```sh
+npx skills add OnFinality-io/agent-plugins --skill onfinality-rpc
+```
+
+For just the network setup skill, run
 
 ```sh
 npx skills add OnFinality-io/agent-plugins --skill build-web3
@@ -38,7 +44,7 @@ To choose multiple skills, run `npx skills add OnFinality-io/agent-plugins` and 
 
 ## Install the full plugin
 
-Choose the plugin installation below if you want all eleven skills together. Skip the standalone installation in that case.
+Choose the plugin installation below for the collection and all eleven individual skills together. Skip the standalone installation in that case.
 
 ### Codex
 

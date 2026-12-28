@@ -1,6 +1,6 @@
 # Updating the package
 
-Use Node 22.12 or newer and Python 3 for the SDK mocks. Run npm ci --ignore-scripts. Edit canonical SKILL.md files under plugins/onfinality-web3/skills. Each must work when copied alone.
+Use Node 22.12 or newer and Python 3 for the SDK mocks. Run npm ci --ignore-scripts. Edit canonical SKILL.md files under plugins/onfinality-web3/skills. Each must work when copied alone. Edit the collection index in onfinality-rpc/SKILL.md directly. Its references and scripts are generated from the individual skills by npm run build.
 
 1. Review the public page for each network and the protocol documentation in catalog/sources.json. Verify exact URL, chain ID, environment, transport, method and evidence date. Update the reviewed subset and restricted parameter examples. Record reviewed exceptions in page_overrides. Monad Testnet has an incorrect mainnet flag in the source export. Some networks omit transports. Use their public network pages to resolve these fields. Never infer a new URL from its slug. The importer implements only the already reviewed standard HTTPS pattern.
 2. To compare a public website content export, run `node scripts/import.mjs /path/to/networks > /tmp/candidate.json` then `diff -u catalog/networks.json /tmp/candidate.json`. Input consists of one public JSON file per reviewed key. Accept only reviewed changes. Do not import prose, customer records, private hosts, node configuration or logs. Keep unknown capabilities explicit. An incompatible schema needs a new version.

@@ -1,4 +1,5 @@
-import {writeFileSync,existsSync,readFileSync} from 'node:fs'
+import {dirname} from 'node:path'
+import {mkdirSync,writeFileSync,existsSync,readFileSync} from 'node:fs'
 import catalog from '../catalog/networks.json' with {type:'json'}
 import methods from '../catalog/methods.json' with {type:'json'}
 import sources from '../catalog/sources.json' with {type:'json'}
@@ -20,6 +21,7 @@ const plugin={
 function output(file,text){
   if(existsSync(file) && readFileSync(file,'utf8')===text) return
   if(process.argv.includes('--check')) throw Error('Regenerate '+file)
+  mkdirSync(dirname(file),{recursive:true})
   writeFileSync(file,text)
 }
 const license=readFileSync('LICENSE','utf8')
@@ -40,7 +42,9 @@ const selections={
   'bsc-rpc':['bnb','bnb-testnet'], 'gnosis-rpc':['gnosis'], 'peaq-rpc':['peaq'],
   'dymension-rpc':['dymension'], 'polkadot-rpc':['polkadot']
 }
-for(const [skill,keys] of Object.entries(selections)){
+const collection='onfinality-rpc'
+const bundle=path+'/skills/'+collection
+for(const [skill,keys] of Object.entries({...selections,[collection]:null})){
   output(path+'/skills/'+skill+'/LICENSE',license)
   const rows=catalog.networks.filter(n=>!keys||keys.includes(n.network_key)).map(n=>
     skill==='evm-rpc' ? {...n,documented_methods:n.documented_methods.filter(m=>m.startsWith('eth_'))} : n)
@@ -69,3 +73,18 @@ for(const [skill,keys] of Object.entries(selections)){
   output(path+'/skills/'+skill+'/references/catalog.md',lines.join('\n'))
 }
 save('.agents/plugins/marketplace.json',{name:'onfinality',plugins:[{name,source:{source:'local',path},policy:{installation:'AVAILABLE',authentication:'ON_INSTALL'},category:'Developer Tools'}]})
+
+// Ship guides as plain Markdown so standalone installs expose only one skill.
+for(const skill of Object.keys(selections)){
+  const source=readFileSync(path+'/skills/'+skill+'/SKILL.md','utf8')
+  const guide=source.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/,'')
+    .replaceAll('](references/','](')
+    .replaceAll('](scripts/','](../scripts/')
+  output(bundle+'/references/'+skill+'.md',guide)
+}
+for(const [skill,files] of Object.entries({
+  'evm-rpc':['references/networks.md','scripts/logs.mjs'],
+  'bittensor-rpc':['references/subtensor.md','scripts/finalized.mjs']
+})){
+  for(const file of files) output(bundle+'/'+file,readFileSync(path+'/skills/'+skill+'/'+file,'utf8'))
+}
