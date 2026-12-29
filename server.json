@@ -1,6 +1,6 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.onfinality-io/blockchain-rpc",
+  "name": "io.github.OnFinality-io/blockchain-rpc",
   "title": "OnFinality Blockchain RPC",
   "description": "Find public blockchain RPC endpoints, methods, latest block heights and pricing. No API key needed.",
   "version": "1.0.0",
