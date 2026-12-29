@@ -62,6 +62,27 @@ claude plugin install onfinality-web3@onfinality
 
 In a new Claude Code session, try `/onfinality-web3:build-web3`. To remove the plugin, run `claude plugin uninstall onfinality-web3@onfinality` or `codex plugin remove onfinality-web3@onfinality` in the corresponding client.
 
+## Use the hosted OnFinality MCP server
+
+For live block heights and public RPC discovery, add **OnFinality Blockchain RPC** to a client that supports Streamable HTTP. No API key is required. The offline skills work independently.
+
+```json
+{
+  "mcpServers": {
+    "onfinality": {
+      "type": "http",
+      "url": "https://api.onfinality.io/api/v1/public/mcp"
+    }
+  }
+}
+```
+
+Try “Find the public Polkadot RPC endpoint, check its latest block height and link to the network guide.”
+
+Use `list_networks` to discover network keys, then pass a key such as `polkadot` to `get_network_info`, `get_rpc_endpoint`, `get_rpc_methods` or `get_latest_block`. Method lists are examples and live requests are subject to public rate limits. Use `get_pricing` to compare [RPC plans](https://onfinality.io/en/pricing).
+
+[Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.OnFinality-io%2Fblockchain-rpc/versions/latest) · [Glama connector](https://glama.ai/mcp/connectors/io.github.OnFinality-io/blockchain-rpc)
+
 ## Connect an app
 
 For a quick check, use a documented public endpoint. Live reads can consume quota. For production, [sign up or sign in](https://app.onfinality.io/), open **API Service → Create App**, and select your network. Store the authenticated endpoint as `ONFINALITY_RPC_URL` in your server’s secret manager. Keep it out of prompts, browser bundles and logs.
